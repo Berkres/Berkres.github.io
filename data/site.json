@@ -1,0 +1,65 @@
+{
+  "news": [
+    {
+      "id": "news-1",
+      "title": "Stability",
+      "meta": "2026 · Single",
+      "image": "COVER-only-changed-one-thing.png",
+      "body": "work in progress"
+    },
+    {
+      "id": "news-2",
+      "title": "only changed one thing",
+      "meta": "2026 · Single",
+      "image": "",
+      "body": "work in progress"
+    }
+  ],
+  "works": [
+    {
+      "title": "Stability",
+      "year": "2026 · Single",
+      "cover": "COVER-Stability.png",
+      "link": "#"
+    },
+    {
+      "id": "work-1",
+      "title": "only changed one thing",
+      "year": "2026 · Single",
+      "cover": "COVER-only-changed-one-thing.png",
+      "link": "#"
+    },
+    {
+      "id": "work-2",
+      "title": "Repeats",
+      "year": "2026 · EP",
+      "cover": "artwork-big/COVER_FRONT - Kopie.png",
+      "link": "#"
+    }
+  ],
+  "store": [
+    {
+      "id": "store-1",
+      "title": "Stability",
+      "meta": "2026 · Single · 01:45",
+      "cover": "COVER-Stability.png",
+      "description": "Soft electric piano \"rain\"",
+      "sheetLink": "#",
+      "vinylLink": "#"
+    },
+    {
+      "id": "store-2",
+      "title": "Repeats",
+      "meta": "2026 · EP · 17:36",
+      "cover": "artwork-big/COVER_FRONT - Kopie.png",
+      "description": "work in progress",
+      "sheetLink": "#",
+      "vinylLink": "#"
+    }
+  ],
+  "about": {
+    "textTop": "work in progress",
+    "image": "",
+    "textBottom": "work in progress"
+  }
+}
