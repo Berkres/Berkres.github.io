@@ -1,570 +1,371 @@
 <!DOCTYPE html>
-<html translate="no">
-  <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JXR9761X00"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Works | Berkres Music</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ===================== */
+    /* MOBILE NAVBAR & MENU  */
+    /* ===================== */
 
-      gtag('config', 'G-JXR9761X00');
-    </script>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <title>Works | Berkres Music</title>
-
-    <meta name="description" content="Take your time and enjoy exploring the works of Berkres from A to Z. 
-    If you'd like to listen to a piece, simply click on the artwork.">
-    <meta name="author" content="Berkres Music">
-    <meta name="keywords" content="Berkres, Music, Berkres Music, ambient music, piano music">
-    
-    <link rel="icon" type="image/png" href="Icon.png">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="styles.css">
-
-    <script src="https://kit.fontawesome.com/ffa65e4e5b.js" crossorigin="anonymous"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" 
-    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" 
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-
-    <script>
-      (function() {
-        if (localStorage.getItem("darkMode") === "enabled") {
-          document.documentElement.classList.add("darkmode");
-        }
-      })();
-    </script>
-
-    <style>
-      .lexend-deca-font {
-/*           font-family: 'BDO-Bold'; */
-          margin-top: 0px;
-          font-family: "MonaSans", sans-serif;
-          font-optical-sizing: auto;
-          letter-spacing: -0.9px;
-          font-weight: normal;
-          font-style: normal;
-          font-variation-settings: "wght" 650;
-          font-feature-settings: "ss01" on;
-      }
-      /* Grid container for the albums */
-      .album-grid {
-          display: grid;
-          grid-template-columns: repeat(4, 1fr);
-          gap: 25px;
-          padding: 20px;
-          max-width: 1200px;
-          margin: 0 auto;
-      }
-
-      /* Album item */
-      .album-item {
-          display: flex;
-          flex-direction: column;
-          justify-content: center;
-          align-items: center;
-          text-align: center;
-          width: 100%;
-          max-width: 270px;
-          margin: 0 auto;
-      }
-
-      /* Album artwork */
-      .album-artwork {
-          width: 100%;
-          height: 0;
-          padding-bottom: 100%;
-          background-color: #ddd;
-          max-width: 270px;
-          width: 300px;
-      }
-
-      /* Album title */
-      .album-title {
-        font-size: 1.2em;
-        margin-top: 15px;
-        width: 300px;
-        height: 30px;
-/*         font-family: "Nohemi-SemiBold"; */
-        font-size: 18px;
-        margin-bottom: 0px;
-        color: var(--basic-text-color);
-        transition: 0.5s;
-
-        font-family: "Instrument Sans", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 650;
-        font-style: normal;
-        font-variation-settings: "wdth" 90;
-
-/*         font-family: 'BDO-Regular'; */
-      }
-
-      /* Album subtitle */
-      .album-subtitle {
-        font-size: 0.9em;
-        width: 300px;
-        height: 30px;
-        font-weight: 450;
-/*         font-family: 'BDO-Regular'; */
-        letter-spacing: -0.5px;
-        color: var(--basic-text-color);
-        transition: 0.5s;
-        margin-top: -6px;
-
-        font-family: "Instrument Sans", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 480;
-        font-style: normal;
-        font-variation-settings: "wdth" 90;
-
-/*         font-family: 'BDO-Regular'; */
-      }
-
-      /* Responsive behavior */
-      @media (max-width: 1199px) {
-          .album-grid {
-/*               grid-template-columns: repeat(3, 1fr); */
-              grid-template-columns: repeat(auto-fill, minmax(25vw, 1fr));
-          }
-
-          .album-artwork {
-/*             width: calc(500vw - 300px); */
-            max-width: calc(100vw - 800px);
-          }
-
-          .album-item {
-            max-width: calc(100vw - 800px);
-          }
-      }
-
-      @media (max-width: 765px) {
-          .album-grid {
-              grid-template-columns: repeat(2, 1fr);
-          }
-          .album-artwork {
-/*             width: calc(100vw - 10px); */
-            max-width: 264px;
-            width: calc(100vw - 20px); /* Adjust width for 20px padding */
-          }
-      }
-
-      @media (max-width: 614px) {
-          .album-grid {
-              grid-template-columns: 1fr;
-          }
-
-          .album-artwork {
-            width: calc(100vw - 50px);
-            max-width: 540px;
-          }
-      }
-
-
-
-    .grid-container {
-      display: grid;
-      grid-gap: 29px; /* Adjust the gap between grid items */
-      grid-template-columns: repeat(4, 1fr); /* Default: 4 columns */
-      max-width: 1160px; /* Limits the total width */
-      width: calc(100% - 40px); /* Ensures spacing on both sides */
-      margin: 0 auto; /* Centers the grid */
-      padding: 0 20px; /* Adds space to the left and right edges */
+    .nav-mobile-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #242425;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      text-decoration: none;
+      z-index: 300;
+      transition: opacity 0.2s ease;
     }
 
-    /* Grid items (the squares holding the artworks) */
-    .grid-item {
+    .nav-mobile-btn:hover {
+      opacity: 0.6;
+    }
+
+    /* Fullscreen Overlay in der Navbar-Farbe (weiß) – unterhalb der Navbar */
+    .mobile-menu-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #ffffff;
+      z-index: 90;
       display: flex;
-      flex-direction: column; /* Stack image and text vertically */
-      position: relative;
-/*       overflow: hidden; */
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-16px);
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
     }
 
-    /* The image part, ensuring the square shape */
-    .image-container {
-      width: 100%;
-      padding-bottom: 100%; /* Maintains the square aspect ratio */
-      position: relative;
+    .mobile-menu-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
     }
 
-    .grid-item img {
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 99.5%;
-      height: 100%;
-      object-fit: cover; /* Ensures image covers the entire container */
-/*       box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);  */
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+    .mobile-menu-link {
+      font-family: 'BD-Lifeless', sans-serif;
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #242425;
+      text-decoration: none;
+      opacity: 0.5;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .mobile-menu-link:hover,
+    .mobile-menu-link.active {
+      opacity: 1;
+      color: #000000;
+    }
+
+    body.menu-open {
       overflow: hidden;
     }
 
-    /* Title and subtitle styles */
-    .text-container {
-      width: 100%; /* Ensure the text container is as wide as the grid item */
-      background-color: rgba(0, 0, 0, 0); /* Optional: Slight background for text for readability */
-      color: white;
-      padding: 10px;
-      box-sizing: border-box; /* Ensure padding doesn't make the container overflow */
-      text-align: center;
+    .menu-icon-close {
+      display: none;
+    }
+    .nav-menu-toggle.is-open .menu-icon-open {
+      display: none;
+    }
+    .nav-menu-toggle.is-open .menu-icon-close {
+      display: block;
     }
 
-    .works-title {
-      font-size: 1em;
-      margin: 0;
-      color: var(--basic-text-color);
-      transition: 0.5s;
-      margin-top: 10px;
-/*       letter-spacing: -0.4px; */
+    @media (max-width: 768px) {
+      .navbar {
+        justify-content: space-between;
+        padding: 0 1.25rem;
+        gap: 0;
+        z-index: 200;
+      }
 
-      font-family: "BDO-DemiBold", sans-serif;
-      font-weight: normal;
-      font-style: normal;
-/*       font-variation-settings: "wght" 570; */
-/*       font-variation-settings: "wght" 600; */
-/*       font-feature-settings: "ss01" on; */
-      line-height: 150%;
-      letter-spacing: -0.6px;
-      margin-bottom: -5px;
-    }
+      .navbar .nav-link {
+        display: none;
+      }
 
-    .subtitle {
-      font-size: 0.85em;
-      font-weight: 600;
-      margin: 5px 0 0;
-      color: var(--basic-text-color);
-      transition: 0.5s;
-/*       letter-spacing: -0.4px; */
-
-      font-family: "BDO-Medium";
-      opacity: 0.8;
-      font-weight: normal;
-      font-style: normal;
-/*       font-variation-settings: "wght" 600; */
-      line-height: 150%;
-/*       font-feature-settings: "ss01" on; */
-      letter-spacing: -0.6px;
-    }
-
-    /* Responsive design: Adjust the number of columns based on screen size */
-    @media (max-width: 1200px) {
-      .grid-container {
-        grid-template-columns: repeat(3, 1fr); /* 3 columns for medium screens */
+      .nav-mobile-btn {
+        display: inline-flex;
       }
     }
 
-    @media (max-width: 767px) {
-      .grid-container {
-        grid-template-columns: repeat(2, 1fr); /* 2 columns for smaller screens */
-      }
+    /* ===================== */
+    /* FOOTER                */
+    /* ===================== */
+
+    .site-footer {
+      background: var(--bg-dark);
+      color: #cfcfd4;
+      padding: 4rem 1.5rem 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
     }
 
-    @media (max-width: 567px) {
-      .grid-container {
-        grid-template-columns: 1fr; /* 1 column for very small screens */
-      }
-
-      .grid-item img {
-        width: 99.7%;
-      }
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    </style>
-    
-  </head>  
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
 
-  <body style="margin: 0; background-color: var(--body);">
-    <div class="navbar-wrapper">
+    .footer-brand img {
+      filter: invert(1);
+      opacity: 0.9;
+    }
 
-      <div class="centerHeader">
-        <div style="width: 700px;">
-          <a href="./" class="berkresmusic-side">BERKRES MUSIC</a>
-        </div>
-        <div class="lexend-deca-font" style="left: 10;">
+    .footer-tagline {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 300px;
+    }
 
-          <div style="margin-right: 60px;">
-            <button id="dark-mode-toggle" class="dark-mode-button" style="margin-top: 0px;">
-              <i class="fa-solid fa-moon fa-xl" id="dark-mode-icon"></i>
-            </button>
-          </div> 
+    .footer-col h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      margin-bottom: 0.9rem;
+    }
 
-          <a href="./news" class="home">News</a>
-          <a href="./works" class="news-on-page">Works</a>
-          <a href="./sheet-music" class="discography">Sheet Music</a>
-          <a href="./about" class="about">About</a>
-          <a href="./contact" class="contact">Contact</a>
-        </div>
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
 
-        <div style="margin-right: 70px;">
-          <button id="dark-mode-toggle-mobile" class="dark-mode-button-mobile" style="margin-top: -4px;">
-            <i class="fa-solid fa-moon fa-xl" id="dark-mode-icon-mobile"></i>
-          </button>
-        </div>
+    .footer-links a {
+      color: #b5b5bd;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
 
-        <div class="hamburger" style="margin-top: 19px;">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </div>
+    .footer-links a:hover {
+      color: #ffffff;
+    }
 
-        <div class="lexend-side">
+    .footer-bottom {
+      max-width: 1040px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
 
-          <a class="brands-menu" href="https://open.spotify.com/intl-de/artist/1CeZSOG4byIcylMssW7qM8" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-spotify fa-xl"></i>
-            </div>   
-          </a>
+    .footer-legal {
+      display: flex;
+      gap: 1.25rem;
+    }
 
-          <a class="brands-menu" style="margin-top: 71px; margin-left: 37px;" href="https://music.apple.com/de/artist/berkres/1692165650" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-apple fa-xl"></i>
-            </div>   
-          </a>
+    .footer-legal a {
+      color: inherit;
+      text-decoration: none;
+    }
 
-          <a class="brands-menu" style="margin-top: 130px; margin-left: 33px;" href="https://www.youtube.com/channel/UCrybB4FG47hYvs1_8-Qw7rA/" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-youtube fa-xl"></i>
-            </div>
-          </a>
+    .footer-legal a:hover {
+      color: #ffffff;
+    }
 
-          <a class="brands-menu" style="margin-top: 187px;" href="https://www.instagram.com/berkresmusic/" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-instagram fa-xl"></i>
-            </div>   
-          </a>
+    @media (max-width: 768px) {
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <!-- Mobile Links: Menü-Button -->
+    <button
+      type="button"
+      class="nav-mobile-btn nav-menu-toggle"
+      id="menuToggle"
+      aria-label="Menü öffnen"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+    >
+      <svg class="menu-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="3" y1="7" x2="21" y2="7"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="17" x2="21" y2="17"></line>
+      </svg>
+      <svg class="menu-icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="5" y1="5" x2="19" y2="19"></line>
+        <line x1="19" y1="5" x2="5" y2="19"></line>
+      </svg>
+    </button>
 
-          <a class="brands-menu" style="margin-top: 243px; margin-left: 36px;" href="https://www.tiktok.com/@berkresmusic" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-tiktok fa-xl"></i>
-            </div>   
-          </a>
+    <!-- Desktop Links -->
+    <a href="news.html" class="nav-link">News</a>
+    <a href="works.html" class="nav-link active">Works</a>
 
-          <a style="margin-top: 15px; margin-right: 21px;" href="./news" class="home">News</a>
-          <a style="margin-top: 28px; margin-right: 21px;" href="./works" class="news-on-page">Works</a>
-          <a style="margin-top: 29px; margin-right: 21px;" href="./sheet-music" class="discography">Sheet Music</a>
-          <a style="margin-top: 27px; margin-right: 21px;" href="./about" class="about">About</a>
-          <a style="margin-top: 28px; margin-right: 21px;" href="./contact" class="contact">Contact</a>
+    <!-- Logo -->
+    <a href="https://berkresmusic.com" class="nav-logo">
+      <img src="LOGO-BLACK.svg" width="40" height="40" alt="Berkres Logo">
+    </a>
 
-        </div>
+    <!-- Desktop Links -->
+    <a href="store.html" class="nav-link">Store</a>
+    <a href="about.html" class="nav-link">About</a>
+
+    <!-- Mobile Rechts: Warenkorb-Icon -->
+    <a href="cart.html" class="nav-mobile-btn" aria-label="Warenkorb">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+    </a>
+  </nav>
+
+  <!-- Fullscreen Mobile Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenu" aria-hidden="true">
+    <a href="news.html" class="mobile-menu-link">News</a>
+    <a href="works.html" class="mobile-menu-link active">Works</a>
+    <a href="store.html" class="mobile-menu-link">Store</a>
+    <a href="about.html" class="mobile-menu-link">About</a>
+  </div>
+
+  <section class="hero">
+    <div class="hero-overlay">
+      <picture style="filter: brightness(80%);">
+        <source type="image/webp" srcset="WEBP/DSC_0005.webp">
+        <img src="DSC_0005.png" class="home-img" alt="Berkres Music Works Banner">
+      </picture>
+    </div>
+    <div class="hero-content">
+      <h1>Works</h1>
+    </div>
+  </section>
+
+  <main class="works-section"><div class="works-grid" id="works-grid"></div></main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="https://berkresmusic.com" aria-label="Berkres Music Startseite">
+          <img src="LOGO-BLACK.svg" width="42" height="42" alt="Berkres Logo">
+        </a>
+        <p class="footer-tagline">
+          Releases, sheet music, vinyl editions and sonic experiments by Berkres.
+        </p>
       </div>
 
+      <div class="footer-col">
+        <h3>Pages</h3>
+        <ul class="footer-links">
+          <li><a href="news.html">News</a></li>
+          <li><a href="works.html">Works</a></li>
+          <li><a href="store.html">Store</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact &amp; Links</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@berkresmusic.com">contact@berkresmusic.com</a></li>
+          <li><a href="https://berkresmusic.com" target="_blank" rel="noopener">berkresmusic.com</a></li>
+        </ul>
+      </div>
     </div>
 
-    <div id="overlay"></div>
-    <div id="page-wrapper">
-
-      <div class="home-img">
-      
-        <picture>
-          <source type="image/webp" srcset="WEBP/gallery-banner.webp">
-          <img src="smaller-banners/banner-noise.png" class="home-img">
-        </picture>
-        
-        <div class="home-title">WORKS</div>
+    <div class="footer-bottom">
+      <span>© 2026 Berkres Music · All rights reserved</span>
+      <div class="footer-legal">
+        <a href="about.html">Imprint</a>
+        <a href="mailto:contact@berkresmusic.com">Contact</a>
       </div>
-
-      <div class="content">
-        <div>
-          <h1 class="home-heading">Works</h1>
-        </div>
-        <div class="home-text" style="margin-top: 5px; margin-bottom: 30px;">
-          <p style="text-align: center;">To listen to a piece, simply click on the artwork, and you'll be redirected to another page 
-            where you can select your preferred streaming service. 
-            For a complete list of my all works, click <a class="clickable" style="color: rgb(54, 129, 215);" href="./list">here</a>.
-          </p>
-        </div>
-
-        <div class="grid-container">
-<!--           <div class="grid-item">
-            <div class="image-container">
-              <img src="artwork-big/TRACES TRACES TRACES TRACES.png" alt="ARTWORK-Traces">
-            </div>
-            <div class="text-container">
-              <div class="works-title">Traces</div>
-              <div class="subtitle">2025</div>
-            </div>
-          </div> -->
-          <div class="grid-item">
-            <div class="image-container">
-              <img src="artwork-big/JPG_Finally.jpg" alt="ARTWORK-Finally">
-            </div>
-            <div class="text-container">
-              <div class="works-title">Finally</div>
-              <div class="subtitle">2024</div>
-            </div>
-          </div>
-          <div class="grid-item">
-            <div class="image-container">
-              <img src="artwork-big/JPG_Different Place.jpg" alt="ARTWORK-Different-Place">
-            </div>
-            <div class="text-container">
-              <div class="works-title">Different Place</div>
-              <div class="subtitle">2024</div>
-            </div>
-          </div>
-          <div class="grid-item">
-            <div class="image-container">
-              <img src="artwork-big/JPG_Lavender.jpg" alt="ARTWORK-Lavender">
-            </div>
-            <div class="text-container">
-              <div class="works-title">Lavender</div>
-              <div class="subtitle">2024</div>
-            </div>
-          </div>
-          <div class="grid-item">
-            <div class="image-container">
-              <img src="artwork-big/JPG_No Orientation.jpg" alt="ARTWORK-No-Orientation">
-            </div>
-            <div class="text-container">
-              <div class="works-title">No Orientation</div>
-              <div class="subtitle">2024</div>
-            </div>
-          </div>
-
-
-<!--           <div class="grid-item">
-            <div class="image-container">
-              <img src="https://via.placeholder.com/300" alt="Artwork 5">
-            </div>
-            <div class="text-container">
-              <div class="works-title">Thankfulness</div>
-              <div class="subtitle">2024</div>
-            </div>
-          </div>
-          <div class="grid-item">
-            <div class="image-container">
-              <img src="https://via.placeholder.com/300" alt="Artwork 6">
-            </div>
-            <div class="text-container">
-              <div class="works-title">Artwork Title 6</div>
-              <div class="subtitle">Subtitle 6</div>
-            </div>
-          </div>
-          <div class="grid-item">
-            <div class="image-container">
-              <img src="https://via.placeholder.com/300" alt="Artwork 7">
-            </div>
-            <div class="text-container">
-              <div class="works-title">Artwork Title 7</div>
-              <div class="subtitle">Subtitle 7</div>
-            </div>
-          </div>
-          <div class="grid-item">
-            <div class="image-container">
-              <img src="https://via.placeholder.com/300" alt="Artwork 8">
-            </div>
-            <div class="text-container">
-              <div class="works-title">Artwork Title 8</div>
-              <div class="subtitle">Subtitle 8</div>
-            </div>
-          </div> -->
-
-
-          <!-- Add more grid items as needed -->
-        </div>
-
-      </div>
-        
-      <div class="footer" style="margin-top: 0px;">
-        <div class="link-logos">
-          <a href="https://open.spotify.com/intl-de/artist/1CeZSOG4byIcylMssW7qM8" target="_blank">
-            <div class="logo">
-              <i class="fa-brands fa-spotify fa-xl"></i>
-            </div>   
-          </a>
-
-          <a href="https://music.apple.com/de/artist/berkres/1692165650" target="_blank">
-            <div class="logo">
-              <i class="fa-brands fa-apple fa-xl"></i>
-            </div>   
-          </a>
-
-          <a href="https://www.youtube.com/channel/UCrybB4FG47hYvs1_8-Qw7rA/" target="_blank">
-            <div class="logo">
-              <i class="fa-brands fa-youtube fa-xl"></i>
-            </div>   
-          </a>
-
-          <a href="https://www.instagram.com/berkresmusic/" target="_blank">
-            <div class="logo">
-              <i class="fa-brands fa-instagram fa-xl"></i>
-            </div>   
-          </a>
-
-          <a href="https://www.tiktok.com/@berkresmusic" target="_blank">
-            <div class="logo">
-              <i class="fa-brands fa-tiktok fa-xl"></i>
-            </div>   
-          </a>
-
-        </div>
-
-        <div class="copyright">
-          <p>&copy 2025 Berkres Music. All rights reserved.</p>
-        </div>
-      </div>
-
     </div>
+  </footer>
 
-    <script src="darkmode.js"></script>
-    <script src="script.js"></script>
-    
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const wrapper = document.getElementById("page-wrapper");
+  <script>
+    // Mobile Menü Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
 
-        // Create overlay
-        const overlay = document.createElement("div");
-        overlay.id = "overlay";
-        document.body.appendChild(overlay);
+    function setMenuOpen(isOpen) {
+      menuToggle.classList.toggle('is-open', isOpen);
+      mobileMenu.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('menu-open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+    }
 
-        // Smooth fade-in (overlay disappears)
-        requestAnimationFrame(() => {
-          overlay.style.opacity = "0";
-        });
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(!mobileMenu.classList.contains('is-open'));
+    });
 
-        // Reveal content shortly after
-        setTimeout(() => {
-          wrapper.style.opacity = "1";
-          wrapper.style.transform = "translateY(0)";
-        }, 1000); // Adjust as needed
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+        setMenuOpen(false);
+      }
+    });
 
-        // Handle link clicks for fast fade-out
-        document.querySelectorAll("a").forEach(link => {
-          if (link.hostname !== location.hostname || link.target === "_blank") return;
+    // Inhalte aus data/site.json laden
+    fetch('data/site.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(data => {
+        const grid = document.getElementById('works-grid');
+        grid.innerHTML = '';
+        (data.works || []).forEach(item => {
+          const card = document.createElement('a');
+          card.className = 'work-card';
+          card.href = item.link || '#';
 
-          link.addEventListener("click", (e) => {
-            e.preventDefault();
-            const href = link.href;
+          const cover = document.createElement('div');
+          cover.className = 'work-cover';
+          if (item.cover) {
+            const img = document.createElement('img');
+            img.src = item.cover;
+            img.alt = (item.title || '') + ' Cover Art';
+            cover.appendChild(img);
+          } else {
+            cover.textContent = 'Cover 1:1';
+          }
 
-            overlay.style.transition = "opacity 300ms ease-in"; // fast fade-out
-            overlay.style.opacity = "1"; // show overlay
+          const title = document.createElement('div');
+          title.className = 'work-title';
+          title.textContent = item.title || '';
 
-            setTimeout(() => {
-              window.location.href = href;
-            }, 300);
-          });
+          const year = document.createElement('div');
+          year.className = 'work-year';
+          year.textContent = item.year || '';
+
+          card.append(cover, title, year);
+          grid.appendChild(card);
         });
       });
-
-      // Hide overlay if coming from bfcache
-      window.addEventListener("pageshow", (event) => {
-        if (event.persisted) {
-          const overlay = document.getElementById("overlay");
-          if (overlay) overlay.style.opacity = "0";
-        }
-      });
-    </script>
-  </body>
+  </script>
+</body>
 </html>

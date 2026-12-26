@@ -1,624 +1,384 @@
 <!DOCTYPE html>
-<html translate="no">
-  <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JXR9761X00"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>News | Berkres Music</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ===================== */
+    /* MOBILE NAVBAR & MENU  */
+    /* ===================== */
 
-      gtag('config', 'G-JXR9761X00');
-    </script>
+    .nav-mobile-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #242425;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      text-decoration: none;
+      z-index: 300;
+      transition: opacity 0.2s ease;
+    }
 
-    <script>
-      (function() {
-        if (localStorage.getItem("darkMode") === "enabled") {
-          document.documentElement.classList.add("darkmode");
-        }
-      })();
-    </script>
+    .nav-mobile-btn:hover {
+      opacity: 0.6;
+    }
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <title>News | Berkres Music</title>
-    
-    <meta name="description" content="Stay updated with the latest news and releases from Berkres.">
-    <meta name="author" content="Berkres Music">
-    <meta name="keywords" content="Berkres, Music, Berkres Music, ambient music, piano music">
+    /* Fullscreen Overlay in der Navbar-Farbe (weiß) – unterhalb der Navbar */
+    .mobile-menu-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #ffffff;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-16px);
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+    }
 
-    <link rel="icon" type="image/png" href="Icon.png">
+    .mobile-menu-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="styles.css">
+    .mobile-menu-link {
+      font-family: 'BD-Lifeless', sans-serif;
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #242425;
+      text-decoration: none;
+      opacity: 0.5;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    .mobile-menu-link:hover,
+    .mobile-menu-link.active {
+      opacity: 1;
+      color: #000000;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=PT+Serif+Caption:ital@0;1&display=swap" rel="stylesheet">
+    body.menu-open {
+      overflow: hidden;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@100..900&display=swap" rel="stylesheet">
+    .menu-icon-close {
+      display: none;
+    }
+    .nav-menu-toggle.is-open .menu-icon-open {
+      display: none;
+    }
+    .nav-menu-toggle.is-open .menu-icon-close {
+      display: block;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC@8..144,-10..0,25..151,100..1000,-200..150,27..175,323..603,25..135,649..854,-305..-98,560..788,416..570,528..760&family=Syne:wght@400..800&display=swap" rel="stylesheet">
-
-
-
-    <style>
-      .lexend-deca-font {
-        margin-top: 0px;
-        font-family: "MonaSans", sans-serif;
-        font-optical-sizing: auto;
-        letter-spacing: -0.9px;
-        font-weight: normal;
-        font-style: normal;
-        font-variation-settings: "wght" 650;
-        font-feature-settings: "ss01" on;
+    @media (max-width: 768px) {
+      .navbar {
+        justify-content: space-between;
+        padding: 0 1.25rem;
+        gap: 0;
+        z-index: 200;
       }
 
-      body {
-        background-color: var(--body);
-        color: var(--basic-text-color);
-        margin: 0;
-        padding: 0;
+      .navbar .nav-link {
+        display: none;
       }
 
-      .container {
-        width: 80%;
-        margin: auto;
-        max-width: 900px;
+      .nav-mobile-btn {
+        display: inline-flex;
       }
+    }
 
-      .hero {
-        text-align: center;
-        padding: 50px 0;
-      }
+    /* ===================== */
+    /* FOOTER                */
+    /* ===================== */
 
-      .hero h1 {
-        font-size: 36px;
-        font-weight: 700;
-      }
+    .site-footer {
+      background: var(--bg-dark);
+      color: #cfcfd4;
+      padding: 4rem 1.5rem 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
 
-      .news-section {
-        display: grid;
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .footer-brand img {
+      filter: invert(1);
+      opacity: 0.9;
+    }
+
+    .footer-tagline {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      max-width: 300px;
+    }
+
+    .footer-col h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-links a {
+      color: #b5b5bd;
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s ease;
+    }
+
+    .footer-links a:hover {
+      color: #ffffff;
+    }
+
+    .footer-bottom {
+      max-width: 1040px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-legal {
+      display: flex;
+      gap: 1.25rem;
+    }
+
+    .footer-legal a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .footer-legal a:hover {
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .footer-inner {
         grid-template-columns: 1fr;
-        gap: 20px;
-        width: 600px;
-        margin: 20px;
+        gap: 2rem;
       }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <!-- Mobile Links: Menü-Button -->
+    <button
+      type="button"
+      class="nav-mobile-btn nav-menu-toggle"
+      id="menuToggle"
+      aria-label="Menü öffnen"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+    >
+      <svg class="menu-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="3" y1="7" x2="21" y2="7"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="17" x2="21" y2="17"></line>
+      </svg>
+      <svg class="menu-icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="5" y1="5" x2="19" y2="19"></line>
+        <line x1="19" y1="5" x2="5" y2="19"></line>
+      </svg>
+    </button>
 
-      .news-item {
-        background: var(--news-article);
-        border-radius: 8px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        max-width: 750px;
-        transition: 0.5s;
+    <!-- Desktop Links -->
+    <a href="news.html" class="nav-link active">News</a>
+    <a href="works.html" class="nav-link">Works</a>
 
-        width: 100%;
-      }
+    <!-- Logo -->
+    <a href="https://berkresmusic.com" class="nav-logo">
+      <img src="LOGO-BLACK.svg" width="40" height="40" alt="Berkres Logo">
+    </a>
 
-      .news-item .placeholder {
-        width: 100%;
-        height: 200px;
-        background: #ccc;
-        border-top-left-radius: 10px;
-        border-top-right-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        color: #666;
-        font-size: 18px;
-        font-weight: bold;
-        object-fit: contain;
-      }
+    <!-- Desktop Links -->
+    <a href="store.html" class="nav-link">Store</a>
+    <a href="about.html" class="nav-link">About</a>
 
-      .news-item img {
-        object-fit: cover;
-        width: 100%;
-        height: 100%;
-        border-top-left-radius: 8px;
-        border-top-right-radius: 8px;
-      }
+    <!-- Mobile Rechts: Warenkorb-Icon -->
+    <a href="cart.html" class="nav-mobile-btn" aria-label="Warenkorb">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+    </a>
+  </nav>
 
-      .news-item h2 {
-        font-size: 22px;
-        margin-bottom: 10px;
-        transition: 0.5s;
-        font-size: 20px;
-        margin-bottom: -3px;
-        margin-left: 10px;
-        margin-right: 10px;
-/*         font-family: "Instrument Sans", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 700;
-        font-style: normal;
-        font-variation-settings: "wdth" 94; */
-        color: var(--basic-text-color);
-        margin-top: 10px;
-/*         letter-spacing: -0.4px; */
+  <!-- Fullscreen Mobile Overlay -->
+  <div class="mobile-menu-overlay" id="mobileMenu" aria-hidden="true">
+    <a href="news.html" class="mobile-menu-link active">News</a>
+    <a href="works.html" class="mobile-menu-link">Works</a>
+    <a href="store.html" class="mobile-menu-link">Store</a>
+    <a href="about.html" class="mobile-menu-link">About</a>
+  </div>
 
-        font-family: "BDO-Bold", sans-serif;
-        font-weight: normal;
-        font-style: normal;
-/*         font-variation-settings: "wght" 700; */
-        line-height: 150%;
-/*         font-feature-settings: "ss01" on; */
-        letter-spacing: -0.5px;
-/*         font-size: 23px; */
-      }
+  <section class="hero">
+    <div class="hero-overlay">
+      <picture style="filter: brightness(80%);">
+        <source type="image/webp" srcset="WEBP/WORKS-banner.webp">
+        <img src="smaller-banners/WORKS-banner.png" class="home-img" alt="Berkres Music News Banner">
+      </picture>
+    </div>
+    <div class="hero-content">
+      <h1>News</h1>
+    </div>
+  </section>
 
-      .news-item small {
-        color: #777;
-        margin-left: 10px;
-        margin-right: 10px;
-        font-size: 13px;
-/*         font-family: "Instrument Sans", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 600;
-        font-style: normal;
-        font-variation-settings: "wdth" 94; */
-/*         color: var(--basic-text-color); */
-/*         margin-top: 100px; */
-/*         letter-spacing: -0.4px; */
+  <main class="news-feed" id="news-container"></main>
 
-        font-family: "BDO-Medium", sans-serif;
-        font-weight: normal;
-        font-style: normal;
-/*         font-variation-settings: "wght" 600; */
-        line-height: 150%;
-/*         font-feature-settings: "ss01" on; */
-        letter-spacing: -0.5px;
-      }
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="https://berkresmusic.com" aria-label="Berkres Music Startseite">
+          <img src="LOGO-BLACK.svg" width="42" height="42" alt="Berkres Logo">
+        </a>
+        <p class="footer-tagline">
+          Releases, sheet music, vinyl editions and sonic experiments by Berkres.
+        </p>
+      </div>
 
-      .news-item p {
-        margin-top: 5px;
-        margin-left: 10px;
-        margin-right: 10px;
-        font-size: 14.2px;
-        font-style: normal;
-/*         line-height: 1.8; */
-        color: var(--basic-text-color);
-        transition: 0.5s;
-/*         font-family: "Instrument Sans", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 530;
-        font-variation-settings: "wdth" 94;
-        letter-spacing: -0.4px; */
+      <div class="footer-col">
+        <h3>Pages</h3>
+        <ul class="footer-links">
+          <li><a href="news.html">News</a></li>
+          <li><a href="works.html">Works</a></li>
+          <li><a href="store.html">Store</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
 
-        font-family: "BDO-Regular", sans-serif;
-        font-weight: normal;
-        font-style: normal;
-/*         font-variation-settings: "wght" 470; */
-        line-height: 180%;
-/*         font-feature-settings: "ss01" on; */
-        letter-spacing: -0.33px;
-      }
-
-      .news-archive {
-        margin-top: 50px;
-        text-align: center;
-      }
-
-      .news-archive h2 {
-        font-size: 28px;
-        margin-bottom: 20px;
-        margin: 10px;
-        margin-top: 70px;   
-/*         font-family: 'Instrument Sans', sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 700;
-        font-style: normal;
-        font-variation-settings: 'wdth'  94;
-        letter-spacing: -0.5px; */
-
-/*         font-family: "BD", sans-serif; */
-        font-weight: normal;
-        font-style: normal;
-        font-variation-settings: "wght" 730;
-        line-height: 150%;
-        font-feature-settings: "ss01" on;
-        letter-spacing: -1.1px;
-
-        font-family: 'MonaSans', sans-serif;
-      /*   font-size: 31px; */
-        font-style: normal;
-        font-weight: normal!important;
-      }
-
-      .news-archive table {
-        width: 100%;
-        border-collapse: collapse;
-        margin: 0 auto;
-        max-width: 600px;
-        margin-top: 25px;
-        width: calc(100% - 40px);
-/*         margin-left: 25px;
-        margin-right: 25px; */
-      }
-
-      .news-archive th,
-      .news-archive td {
-        padding: 10px;
-        text-align: left;
-      }
-
-      .news-archive th {
-        background-color: var(--archive-header);
-        color: var(--basic-text-color);
-        transition: 0.5s;
-        padding-top: 8px;
-        padding-bottom: 8px;
-
-        font-family: "BDO-DemiBold", sans-serif;
-        font-weight: normal;
-        font-style: normal;
-/*         font-variation-settings: "wght" 650; */
-        line-height: 150%;
-/*         font-feature-settings: "ss01" on; */
-        letter-spacing: -0.5px;
-      }
-
-      .news-archive td {
-        background-color: var(--archive-row);
-        border-bottom: 1px solid var(--row-border);
-        color: var(--archive-text);
-        transition: 0.5s;
-        font-size: 14px;
-
-        font-family: "BDO-Regular", sans-serif;
-        font-weight: normal;
-        font-style: normal;
- /*        font-variation-settings: "wght" 550; */
-        line-height: 150%;
-/*         font-feature-settings: "ss01" on; */
-        letter-spacing: -0.5px;
-                padding-top: 7px;
-        padding-bottom: 7px;
-      }
-
-      .news-archive td a {
-        color: var(--archive-text);
-        text-decoration: none;
-        transition: 0.5s;
-/*         font-family: "Instrument Sans", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 530;
-        font-style: normal;
-        font-variation-settings: "wdth" 94;
-        letter-spacing: -0.5px; */
-        position: relative;
-        display: inline-block;
-
-        font-family: "BDO-Regular", sans-serif;
-        font-weight: normal;
-        font-style: normal;
-/*         font-variation-settings: "wght" 550; */
-        line-height: 150%;
-/*         font-feature-settings: "ss01" on; */
-        letter-spacing: -0.5px;
-      }
-
-      .news-archive td a::after {
-        content: "";
-        position: absolute;
-        left: 0;
-        bottom: 0px; 
-        width: 100%;
-        height: 1px;
-        background: currentColor;
-        opacity: 1;
-        transition: opacity 0.09s ease-in-out; 
-      }
-
-      .news-archive td a:hover::after {
-        opacity: 0;
-      }
-
-      @media screen and (max-width: 750px) {
-        .news-section {
-          max-width: 600px;
-          width: auto;
-        }
-
-        .news-archive table {
-          margin: 0 auto;
-          max-width: 600px;
-          margin-top: 25px;
-        }
-      }
-
-    </style>
-
-    <script src="https://kit.fontawesome.com/ffa65e4e5b.js" crossorigin="anonymous"></script>
-
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" 
-    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" 
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
-
-  </head>  
-
-  <body style="margin: 0; background-color: var(--body);">
-    <div class="navbar-wrapper">
-
-      <div class="centerHeader">
-        <div>
-          <a href="./" class="berkresmusic-side">BERKRES MUSIC</a>
-        </div>
-        <div class="lexend-deca-font">
-
-          <div style="margin-right: 38px;">
-            <button id="dark-mode-toggle" name="darkmode-button" class="dark-mode-button" style="margin-top: 0px;">
-              <i class="fa-solid fa-moon fa-xl" id="dark-mode-icon" name="icon-dark"></i>
-            </button>
-          </div>
-
-          <a href="./news" class="home-on-page">News</a>
-          <a href="./works" class="news">Works</a>
-          <a href="./sheet-music" class="discography">Sheet Music</a>
-          <a href="./about" class="about">About</a>
-          <a href="./contact" class="contact">Contact</a>
-        </div>
-
-        <div style="margin-right: 70px;">
-          <button id="dark-mode-toggle-mobile" class="dark-mode-button-mobile" name="darkmode-button-mobile" style="margin-top: -4px;">
-            <i class="fa-solid fa-moon fa-xl" id="dark-mode-icon-mobile" name="icon-dark"></i>
-          </button>
-        </div>
-        
-        <div class="hamburger" style="margin-top: 19px;">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </div>
-
-        <div class="lexend-side">
-
-          <a class="brands-menu" href="https://open.spotify.com/intl-de/artist/1CeZSOG4byIcylMssW7qM8" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-spotify fa-xl"></i>
-            </div>   
-          </a>
-
-          <a class="brands-menu" style="margin-top: 71px; margin-left: 37px;" href="https://music.apple.com/de/artist/berkres/1692165650" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-apple fa-xl"></i>
-            </div>   
-          </a>
-
-          <a class="brands-menu" style="margin-top: 130px; margin-left: 33px;" href="https://www.youtube.com/channel/UCrybB4FG47hYvs1_8-Qw7rA/" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-youtube fa-xl"></i>
-            </div>
-          </a>
-
-          <a class="brands-menu" style="margin-top: 187px;" href="https://www.instagram.com/berkresmusic/" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-instagram fa-xl"></i>
-            </div>   
-          </a>
-
-          <a class="brands-menu" style="margin-top: 243px; margin-left: 36px;" href="https://www.tiktok.com/@berkresmusic" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-tiktok fa-xl"></i>
-            </div>   
-          </a>
-
-          <a style="margin-top: 15px; margin-right: 21px;" href="./news" class="home-on-page">News</a>
-          <a style="margin-top: 28px; margin-right: 21px;" href="./works" class="news">Works</a>
-          <a style="margin-top: 29px; margin-right: 21px;" href="./sheet-music" class="discography">Sheet Music</a>
-          <a style="margin-top: 27px; margin-right: 21px;" href="./about" class="about">About</a>
-          <a style="margin-top: 28px; margin-right: 21px;" href="./contact" class="contact">Contact</a>
-
-        </div>
+      <div class="footer-col">
+        <h3>Contact &amp; Links</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:contact@berkresmusic.com">contact@berkresmusic.com</a></li>
+          <li><a href="https://berkresmusic.com" target="_blank" rel="noopener">berkresmusic.com</a></li>
+        </ul>
       </div>
     </div>
 
-    <div id="overlay"></div>
-    <div id="page-wrapper">
-      <div class="home-img">
-      
-        <picture>
-          <source type="image/webp" srcset="WEBP/News.webp">
-          <img src="smaller-banners/News.jpg" class="home-img">
-        </picture>
-        
-        <div class="home-title">NEWS</div>
-      </div>
-
-      <div class="content">
-        
-        <div>
-          <h1 class="home-heading">Latest News</h1>
-        </div>
-
-        <div class="home-text" style="margin-bottom: 35px;">
-          <p style="text-align: center;">Stay updated with my latest releases, announcements, and projects.
-          </p>
-        </div>
-
-        <div style="font-size: 18px; margin-bottom: 30px;">
-          <h2 class="home-heading">May 2025</h2>
-        </div>
-
-        <div class="news-section">
-
-            <div class="news-item">
-              <div class="placeholder">
-                <img src="news-images/02May25.png">
-              </div>
-              <h2>New Upcoming Single</h2>
-              <small>May 2, 2025</small>
-              <p>
-                To introduce "Traces", Berkres will pre-release two self-contained tracks — one of them, "Subtle", offers a delicate and intimate solo piano experience.
-              </p>
-            </div>
-
-            <div class="news-item">
-                <div class="placeholder">
-                  <img src="news-images/01May25.png">
-                </div>
-                <h2>Upcoming Album</h2>
-                <small>May 1, 2025</small>
-                <p>
-                  Berkres is currently working on an album featuring tracks that range from solo piano to synthesizer-driven compositions.
-                  Early drafts suggest the album will take listeners on a journey—from pure, delicate piano pieces to increasingly synth-influenced sounds.
-                  <br>While the synth gradually eclipses the piano toward the end of the album, the piano's “traces” slowly vanish—hinting at the album’s title, "Traces".
-                </p>
-            </div>
-  <!--        <div class="news-item">
-                <div class="placeholder">
-                  <img src="news-images/02Feb25.png">
-                </div>
-                <h2>Live Concert in Berlin</h2>
-                <small>February 10, 2025</small>
-                <p>Join me for a magical evening of piano music at the Philharmonie.</p>
-              </div> -->
-        </div>
-
-              <div class="news-archive" style="width: 100vw; margin-top: 0px;">
-                <h2>Archive
-                </h2>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Month</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr>
-                            <td><a href="./may-2025">May, 2025</a></td>
-                            <td style="text-align: right;">2 Articles</td>
-                        </tr>
-                    </tbody>
-                </table>  
-      </div>
-
-      </div>
-<!-- 
-      <div class="news-archive">
-        <h2>Archive
-        </h2>
-        <table>
-            <thead>
-                <tr>
-                    <th>Month</th>
-                    <th></th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td><a href="./may-2025">May, 2025</a></td>
-                    <td style="text-align: right;">2 Articles</td>
-                </tr>
-            </tbody>
-        </table>
-      </div> -->
-
-      <div class="footer" style="margin-top: 0px;">
-        <div class="link-logos">
-          <a href="https://open.spotify.com/intl-de/artist/1CeZSOG4byIcylMssW7qM8" target="_blank">
-            <div class="logo">
-              <i class="fa-brands fa-spotify fa-xl"></i>
-            </div>   
-          </a>
-
-          <a href="https://music.apple.com/de/artist/berkres/1692165650" target="_blank">
-            <div class="logo">
-              <i class="fa-brands fa-apple fa-xl"></i>
-            </div>   
-          </a>
-
-          <a href="https://www.youtube.com/channel/UCrybB4FG47hYvs1_8-Qw7rA/" target="_blank">
-            <div class="logo">
-              <i class="fa-brands fa-youtube fa-xl"></i>
-            </div>   
-          </a>
-
-          <a href="https://www.instagram.com/berkresmusic/" target="_blank">
-            <div class="logo">
-              <i class="fa-brands fa-instagram fa-xl"></i>
-            </div>   
-          </a>
-
-          <a href="https://www.tiktok.com/@berkresmusic" target="_blank">
-            <div class="logo">
-              <i class="fa-brands fa-tiktok fa-xl"></i>
-            </div>   
-          </a>
-
-        </div>
-
-        <div class="copyright">
-          <p>&copy 2025 Berkres Music. All rights reserved.</p>
-        </div>
-
+    <div class="footer-bottom">
+      <span>© 2026 Berkres Music · All rights reserved</span>
+      <div class="footer-legal">
+        <a href="about.html">Imprint</a>
+        <a href="mailto:contact@berkresmusic.com">Contact</a>
       </div>
     </div>
+  </footer>
 
-    <script src="darkmode.js"></script>
-    <script src="script.js"></script>
+  <script>
+    // Mobile Menü Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
 
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const wrapper = document.getElementById("page-wrapper");
+    function setMenuOpen(isOpen) {
+      menuToggle.classList.toggle('is-open', isOpen);
+      mobileMenu.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('menu-open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+    }
 
-        // Create overlay
-        const overlay = document.createElement("div");
-        overlay.id = "overlay";
-        document.body.appendChild(overlay);
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(!mobileMenu.classList.contains('is-open'));
+    });
 
-        // Smooth fade-in (overlay disappears)
-        requestAnimationFrame(() => {
-          overlay.style.opacity = "0";
-        });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+        setMenuOpen(false);
+      }
+    });
 
-        // Reveal content shortly after
-        setTimeout(() => {
-          wrapper.style.opacity = "1";
-          wrapper.style.transform = "translateY(0)";
-        }, 1000); // Adjust as needed
+    // Inhalte aus data/site.json laden
+    fetch('data/site.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(data => {
+        const container = document.getElementById('news-container');
+        container.innerHTML = '';
+        (data.news || []).forEach(item => {
+          const article = document.createElement('article');
+          article.className = 'news-row';
+          const inner = document.createElement('div');
+          inner.className = 'news-inner';
 
-        // Handle link clicks for fast fade-out
-        document.querySelectorAll("a").forEach(link => {
-          if (link.hostname !== location.hostname || link.target === "_blank") return;
+          const imgWrap = document.createElement('div');
+          imgWrap.className = 'article-image';
+          if (item.image) {
+            const img = document.createElement('img');
+            img.src = item.image;
+            img.alt = item.title || '';
+            imgWrap.appendChild(img);
+          } else {
+            imgWrap.textContent = 'Bild-Platzhalter (16:9)';
+          }
 
-          link.addEventListener("click", (e) => {
-            e.preventDefault();
-            const href = link.href;
+          const h2 = document.createElement('h2');
+          h2.textContent = item.title || '';
 
-            overlay.style.transition = "opacity 300ms ease-in"; // fast fade-out
-            overlay.style.opacity = "1"; // show overlay
+          const meta = document.createElement('div');
+          meta.className = 'article-meta';
+          meta.textContent = item.meta || '';
 
-            setTimeout(() => {
-              window.location.href = href;
-            }, 300);
+          const body = document.createElement('div');
+          body.className = 'article-body';
+          (item.body || '').split(/\n\s*\n/).filter(Boolean).forEach(pText => {
+            const p = document.createElement('p');
+            p.textContent = pText.trim();
+            body.appendChild(p);
           });
+
+          inner.append(imgWrap, h2, meta, body);
+          article.appendChild(inner);
+          container.appendChild(article);
         });
+      })
+      .catch(() => {
+        document.getElementById('news-container').innerHTML =
+          '<div class="news-row"><div class="news-inner"><p>Daten konnten nicht geladen werden (data/site.json).</p></div></div>';
       });
-
-      // Hide overlay if coming from bfcache
-      window.addEventListener("pageshow", (event) => {
-        if (event.persisted) {
-          const overlay = document.getElementById("overlay");
-          if (overlay) overlay.style.opacity = "0";
-        }
-      });
-    </script>
-
-  </body>
+  </script>
+</body>
 </html>
