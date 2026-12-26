@@ -19,8 +19,11 @@
 @font-face {
   font-family: 'BD-Lifeless';
   src: url(font/BDLifelessGrotesk_Variable.ttf) format('truetype');
+  font-weight: 100 900;
   font-style: normal;
+  font-display: swap;
 }
+
 
 :root {
   --bg-dark: #242425;
