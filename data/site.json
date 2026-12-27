@@ -20,21 +20,62 @@
       "title": "Stability",
       "year": "2026 · Single",
       "cover": "COVER-Stability.png",
-      "link": "#"
+      "link": "#",
+      "tracks": [],
+      "links": []
     },
     {
-      "id": "work-1",
+      "id": "only-changed-one-thing",
       "title": "only changed one thing",
       "year": "2026 · Single",
       "cover": "COVER-only-changed-one-thing.png",
-      "link": "#"
+      "link": "release.html?id=only-changed-one-thing",
+      "tracks": [],
+      "links": [],
+      "releaseDate": "29 October 2026",
+      "format": "BKR002 · Single",
+      "duration": "2:06",
+      "description": "Only changed one thing - which is literally what I did with this release."
     },
     {
-      "id": "work-2",
+      "id": "repeats",
       "title": "Repeats",
       "year": "2026 · EP",
       "cover": "artwork-big/COVER_FRONT - Kopie.png",
-      "link": "#"
+      "link": "release.html?id=repeats",
+      "tracks": [
+        {
+          "title": "Recently Found",
+          "duration": "3:06"
+        },
+        {
+          "title": "Going Somewhere",
+          "duration": "3:21"
+        },
+        {
+          "title": "Reaching",
+          "duration": "3:11"
+        },
+        {
+          "title": "Passing By",
+          "duration": "3:13"
+        },
+        {
+          "title": "Remind Me",
+          "duration": "4:53"
+        }
+      ],
+      "links": [
+        {
+          "label": "Listen",
+          "url": "https://open.spotify.com/intl-de/album/7dWMSiOCXcCZqwaNlUkOup"
+        }
+      ],
+      "format": "BKR001 · EP",
+      "releaseDate": "14 August 2026",
+      "duration": "17:46",
+      "artworkNotes": "",
+      "description": "The initial idea for this EP was a completely different one than what it ended up being: It all began when I recorded my felted upright piano with the low quality of my iPhone 12's microphone. At first, I liked the sound, despite the awful quality, but slowly, it became something that kept disturbing me from actually focusing on creating the musical soundscapes. Actually, just so you know me better, this is the usual experience when I am trying my best to be creative.\n\nEventually, the perfectionism beat me and I decided to scrap the idea of making a \"Lo-Fi\"-sounding felt piano EP. However, instead of starting all over again, I played around with the \"awful\" recordings. A ton of reverb, delay, you name it... After slowing one of those recordings down to about half the speed, the background ambience for the later named track \"Remind Me\" was born. I then proceeded to overdub some synth pads and electric piano and slowly, the idea for the EP cristalized. \n\nEvery one of the five tracks from \"Repeats\" contains snippets of the iPhone microphone recordings, with overdubbed ambience layers and occasional electric piano tinkering for more rhythmical moments.\n\nThis EP, analogically to when I worked on it, is especially made for late night listens."
     }
   ],
   "store": [
