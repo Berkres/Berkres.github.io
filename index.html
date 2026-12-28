@@ -1,318 +1,716 @@
 <!DOCTYPE html>
-<html translate="no">
-  <head>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-JXR9761X00"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Berkres Music</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* ===================== */
+    /* MOBILE NAVBAR & MENU  */
+    /* ===================== */
 
-      gtag('config', 'G-JXR9761X00');
-    </script>
+    .nav-mobile-btn {
+      display: none;
+      background: transparent;
+      border: none;
+      color: #242425;
+      cursor: pointer;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      text-decoration: none;
+      z-index: 300;
+      transition: opacity 0.2s ease;
+    }
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    
-    <title>Berkres Music</title>
+    .nav-mobile-btn:hover { opacity: 0.6; }
 
-    <meta name="description" content="Berkres is an artist who combines piano and other instruments and effects to create a spacey atmosphere around your ears.">
-    <meta name="author" content="Berkres Music">
-    <meta name="keywords" content="Berkres, Music, Berkres Music, ambient music, piano music">
+    .mobile-menu-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #ffffff;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-16px);
+      transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+    }
 
-    <link rel="icon" type="image/png" href="Icon.png">
+    .mobile-menu-overlay.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@100..900&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="styles.css">
+    .mobile-menu-link {
+      font-family: 'BD-Lifeless', sans-serif;
+      font-size: clamp(1.6rem, 6vw, 2.2rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #242425;
+      text-decoration: none;
+      opacity: 0.5;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    .mobile-menu-link:hover,
+    .mobile-menu-link.active {
+      opacity: 1;
+      color: #000000;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=PT+Serif+Caption:ital@0;1&display=swap" rel="stylesheet">
+    body.menu-open { overflow: hidden; }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend+Zetta:wght@100..900&display=swap" rel="stylesheet">
+    .menu-icon-close { display: none; }
+    .nav-menu-toggle.is-open .menu-icon-open { display: none; }
+    .nav-menu-toggle.is-open .menu-icon-close { display: block; }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    @media (max-width: 768px) {
+      .navbar {
+        justify-content: space-between;
+        padding: 0 1.25rem;
+        gap: 0;
+        z-index: 200;
+      }
+      .navbar .nav-link { display: none; }
+      .nav-mobile-btn { display: inline-flex; }
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,slnt,wdth,wght,GRAD,XOPQ,XTRA,YOPQ,YTAS,YTDE,YTFI,YTLC,YTUC@8..144,-10..0,25..151,100..1000,-200..150,27..175,323..603,25..135,649..854,-305..-98,560..788,416..570,528..760&family=Syne:wght@400..800&display=swap" rel="stylesheet">
+    /* ===================== */
+    /* FULLSCREEN COVER      */
+    /* ===================== */
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+    .fullscreen-hero {
+      position: relative;
+      width: 100%;
+      height: 100svh;
+      min-height: 520px;
+      overflow: hidden;
+      background: #141416;
+    }
 
-    <script>
-      (function() {
-        if (localStorage.getItem("darkMode") === "enabled") {
-          document.documentElement.classList.add("darkmode");
+    .fullscreen-hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .fullscreen-hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.14) 0%,
+        rgba(0, 0, 0, 0) 45%,
+        rgba(0, 0, 0, 0.35) 100%
+      );
+      pointer-events: none;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translateX(-50%);
+      z-index: 2;
+      width: 44px;
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.92);
+      text-decoration: none;
+      filter: drop-shadow(0 1px 6px rgba(0, 0, 0, 0.35));
+      transition: opacity 0.2s ease, transform 0.25s ease;
+    }
+
+    .scroll-cue:hover {
+      opacity: 1;
+      transform: translate(-50%, 5px);
+    }
+
+    /* ===================== */
+    /* HOME / INDEX PAGE     */
+    /* ===================== */
+
+    .home-page {
+      background: var(--bg-row-1);
+      color: var(--text-main);
+      padding: 4.5rem 1.5rem 5rem;
+      min-height: 60vh;
+    }
+
+    .home-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    /* Featured Hero */
+    .home-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 440px) 1fr;
+      gap: 3rem;
+      align-items: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .hero-cover {
+      display: block;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #1a1a1c;
+    }
+
+    .hero-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .hero-cover:hover img {
+      transform: scale(1.02);
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 0.65rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      padding: 0.6rem 1.15rem;
+      background: var(--bg-dark);
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 3px;
+      transition: opacity 0.2s ease;
+    }
+
+    .hero-btn:hover {
+      opacity: 0.82;
+    }
+
+    /* Single-line News Strip */
+    .home-news-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 0;
+      margin-bottom: 3.5rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.12);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+      text-decoration: none;
+      color: var(--text-main);
+      transition: opacity 0.2s ease;
+    }
+
+    .home-news-strip:hover {
+      opacity: 0.65;
+    }
+
+    .news-strip-left {
+      display: flex;
+      align-items: baseline;
+      gap: 0.85rem;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .news-strip-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .news-strip-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .news-strip-meta {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Selected Works Grid */
+    .home-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1.25rem;
+    }
+
+    .home-section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .home-all-link {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .home-all-link:hover {
+      opacity: 0.6;
+    }
+
+    .home-works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .home-work-card {
+      text-decoration: none;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .home-work-cover {
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #1a1a1c;
+      margin-bottom: 0.65rem;
+    }
+
+    .home-work-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .home-work-card:hover .home-work-cover img {
+      transform: scale(1.03);
+    }
+
+    .home-work-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .home-work-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 0.15rem;
+    }
+
+    @media (max-width: 768px) {
+      .home-page { padding: 3.5rem 1.25rem 3.5rem; }
+      .home-hero {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
+        margin-bottom: 2.5rem;
+      }
+      .home-news-strip {
+        gap: 0.75rem;
+        margin-bottom: 2.5rem;
+      }
+      .news-strip-left {
+        gap: 0.55rem;
+      }
+      .news-strip-title {
+        font-size: 0.92rem;
+      }
+      .home-works-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+      }
+    }
+
+    /* ===================== */
+    /* FOOTER                */
+    /* ===================== */
+
+    .site-footer {
+      background: var(--bg-dark);
+      color: #cfcfd4;
+      padding: 4rem 1.5rem 2.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      text-align: left;
+    }
+
+    .footer-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2.5rem;
+      padding-bottom: 3rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-brand { display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-brand img { filter: invert(1); opacity: 0.9; }
+    .footer-tagline { color: var(--text-muted); font-size: 0.9rem; max-width: 300px; }
+
+    .footer-col h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #ffffff;
+      margin-bottom: 0.9rem;
+    }
+
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links a { color: #b5b5bd; text-decoration: none; font-size: 0.92rem; transition: color 0.2s ease; }
+    .footer-links a:hover { color: #ffffff; }
+
+    .footer-bottom {
+      max-width: 1040px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .footer-legal { display: flex; gap: 1.25rem; }
+    .footer-legal a { color: inherit; text-decoration: none; }
+    .footer-legal a:hover { color: #ffffff; }
+
+    @media (max-width: 768px) {
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <button
+      type="button"
+      class="nav-mobile-btn nav-menu-toggle"
+      id="menuToggle"
+      aria-label="Menü öffnen"
+      aria-expanded="false"
+      aria-controls="mobileMenu"
+    >
+      <svg class="menu-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="3" y1="7" x2="21" y2="7"></line>
+        <line x1="3" y1="12" x2="21" y2="12"></line>
+        <line x1="3" y1="17" x2="21" y2="17"></line>
+      </svg>
+      <svg class="menu-icon-close" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <line x1="5" y1="5" x2="19" y2="19"></line>
+        <line x1="19" y1="5" x2="5" y2="19"></line>
+      </svg>
+    </button>
+
+    <a href="news.html" class="nav-link">News</a>
+    <a href="works.html" class="nav-link">Works</a>
+
+    <a href="index.html" class="nav-logo" aria-current="page">
+      <img src="LOGO-BLACK.svg" width="40" height="40" alt="Berkres Logo">
+    </a>
+
+    <a href="store.html" class="nav-link">Store</a>
+    <a href="about.html" class="nav-link">About</a>
+
+    <a href="cart.html" class="nav-mobile-btn" aria-label="Warenkorb">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+    </a>
+  </nav>
+
+  <div class="mobile-menu-overlay" id="mobileMenu" aria-hidden="true">
+    <a href="news.html" class="mobile-menu-link">News</a>
+    <a href="works.html" class="mobile-menu-link">Works</a>
+    <a href="store.html" class="mobile-menu-link">Store</a>
+    <a href="about.html" class="mobile-menu-link">About</a>
+  </div>
+
+  <header class="fullscreen-hero" id="fullscreen-hero">
+    <img id="hero-bg-img" src="" alt="Berkres Music" />
+    <a href="#home-content" class="scroll-cue" aria-label="Nach unten scrollen">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="12" y1="4" x2="12" y2="19"></line>
+        <polyline points="6 13 12 19 18 13"></polyline>
+      </svg>
+    </a>
+  </header>
+
+  <main class="home-page" id="home-content">
+    <div class="home-inner" id="home-container"></div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="index.html" aria-label="Berkres Music Startseite">
+          <img src="LOGO-BLACK.svg" width="42" height="42" alt="Berkres Logo">
+        </a>
+        <p class="footer-tagline">
+          Releases, sheet music, vinyl editions and sonic experiments by Berkres.
+        </p>
+      </div>
+
+      <div class="footer-col">
+        <h3>Pages</h3>
+        <ul class="footer-links">
+          <li><a href="news.html">News</a></li>
+          <li><a href="works.html">Works</a></li>
+          <li><a href="store.html">Store</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3>Contact &amp; Links</h3>
+        <ul class="footer-links">
+          <li><a href="mailto:berkresmusic@gmail.com">berkresmusic@gmail.com</a></li>
+          <li><a href="https://berkresmusic.com" target="_blank" rel="noopener">berkresmusic.com</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 Berkres Music · All rights reserved</span>
+      <div class="footer-legal">
+        <a href="about.html">Imprint</a>
+        <a href="mailto:berkresmusic@gmail.com">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    function setMenuOpen(isOpen) {
+      menuToggle.classList.toggle('is-open', isOpen);
+      mobileMenu.classList.toggle('is-open', isOpen);
+      document.body.classList.toggle('menu-open', isOpen);
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.setAttribute('aria-label', isOpen ? 'Menü schließen' : 'Menü öffnen');
+      mobileMenu.setAttribute('aria-hidden', String(!isOpen));
+    }
+
+    menuToggle.addEventListener('click', () => {
+      setMenuOpen(!mobileMenu.classList.contains('is-open'));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+        setMenuOpen(false);
+      }
+    });
+
+    function resolveReleaseLink(item) {
+      const raw = (item.link || '').trim();
+      if (raw && raw !== '#' && !raw.startsWith('index.html')) return raw;
+      if (item.id) return `release.html?id=${encodeURIComponent(item.id)}`;
+      return 'works.html';
+    }
+
+
+    const container = document.getElementById('home-container');
+    const heroBgImg = document.getElementById('hero-bg-img');
+    const fullscreenHero = document.getElementById('fullscreen-hero');
+
+    fetch('data/site.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(data => {
+        const works = data.works || [];
+        const news = data.news || [];
+        container.innerHTML = '';
+
+        // 0. Fullscreen-Bild ganz oben (ohne Text in der Mitte)
+        const bgSrc =
+          data.heroImage ||
+          (data.about && data.about.image) ||
+          (works[0] && works[0].cover) ||
+          '';
+        if (bgSrc) {
+          heroBgImg.src = bgSrc;
+        } else {
+          fullscreenHero.style.display = 'none';
         }
-      })();
-    </script>
 
-    <style>
-      .lexend-deca-font {
-/*      font-weight: normal!important; */
-        margin-top: 0px;
-        font-family: "MonaSans", sans-serif;
-        font-optical-sizing: auto;
-        letter-spacing: -0.9px;
-        font-weight: normal;
-        font-style: normal;
-        font-variation-settings: "wght" 650;
-        font-feature-settings: "ss01" on;
-      }
-      
-      .text {
-        font-family: "Lexend Deca", sans-serif;
-        font-optical-sizing: auto;
-        font-weight: 340;
-        font-style: bold;
-      }
+        // 1. Featured Hero (erstes Werk in site.json)
+        if (works.length) {
+          const featured = works[0];
+          const href = resolveReleaseLink(featured);
 
-      .spotify {
-        margin: 0px;
-        margin-bottom: 50px;
-        width: 88.5%;
-        max-width: 793px;
-      }
-    </style>
+          const hero = document.createElement('section');
+          hero.className = 'home-hero';
 
-    <script src="https://kit.fontawesome.com/ffa65e4e5b.js" crossorigin="anonymous"></script>
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" 
-    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" 
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+          const coverLink = document.createElement('a');
+          coverLink.className = 'hero-cover';
+          coverLink.href = href;
+          if (featured.cover) {
+            const img = document.createElement('img');
+            img.src = featured.cover;
+            img.alt = featured.title || 'Featured Release';
+            coverLink.appendChild(img);
+          }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+          const info = document.createElement('div');
+          const metaText = [featured.format, featured.year].filter(Boolean).join(' · ');
+          if (metaText) {
+            const meta = document.createElement('div');
+            meta.className = 'hero-meta';
+            meta.textContent = metaText;
+            info.appendChild(meta);
+          }
 
-  </head>  
+          const title = document.createElement('h1');
+          title.className = 'hero-title';
+          title.textContent = featured.title || '';
+          info.appendChild(title);
 
-  <body style="margin: 0; background-color: var(--body);">
-    <div class="navbar-wrapper">
-      <div class="centerHeader" class="darkmode">
-        <div>
-          <a href="./" class="berkresmusic-side">BERKRES MUSIC</a>
-        </div>
-        
-        <div class="lexend-deca-font">
+          const btn = document.createElement('a');
+          btn.className = 'hero-btn';
+          btn.href = href;
+          btn.textContent = 'View Release';
+          info.appendChild(btn);
 
-          <div style="margin-right: 60px;">
-            <button id="dark-mode-toggle" class="dark-mode-button" style="margin-top: 0px;">
-              <i class="fa-solid fa-moon fa-xl" id="dark-mode-icon"></i>
-            </button>
-          </div> 
+          hero.append(coverLink, info);
+          container.appendChild(hero);
+        }
 
-          <a href="./news" class="home">News</a>
-          <a href="./works" class="news">Works</a>
-          <a href="./sheet-music" class="discography">Sheet Music</a>
-          <a href="./about" class="about">About</a>
-          <a href="./contact" class="contact">Contact</a>
-        </div>
+        // 2. Kompakte News-Zeile (neueste Meldung)
+        if (news.length) {
+          const latest = news[0];
+          const strip = document.createElement('a');
+          strip.className = 'home-news-strip';
+          strip.href = 'news.html';
 
-        <div style="margin-right: 70px;">
-          <button id="dark-mode-toggle-mobile" class="dark-mode-button-mobile" style="margin-top: -4px;">
-            <i class="fa-solid fa-moon fa-xl" id="dark-mode-icon-mobile"></i>
-          </button>
-        </div>
+          const left = document.createElement('div');
+          left.className = 'news-strip-left';
 
-        <div class="hamburger" style="margin-top: 19px;">
-          <span class="bar"></span>
-          <span class="bar"></span>
-          <span class="bar"></span>
-        </div>
+          const tag = document.createElement('span');
+          tag.className = 'news-strip-tag';
+          tag.textContent = 'News';
 
-        <div class="lexend-side">
+          const nTitle = document.createElement('span');
+          nTitle.className = 'news-strip-title';
+          nTitle.textContent = latest.title || '';
 
-          <a class="brands-menu" href="https://open.spotify.com/intl-de/artist/1CeZSOG4byIcylMssW7qM8" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-spotify fa-xl"></i>
-            </div>   
-          </a>
+          left.append(tag, nTitle);
 
-          <a class="brands-menu" style="margin-top: 71px; margin-left: 37px;" href="https://music.apple.com/de/artist/berkres/1692165650" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-apple fa-xl"></i>
-            </div>   
-          </a>
+          const nMeta = document.createElement('span');
+          nMeta.className = 'news-strip-meta';
+          nMeta.textContent = 'All News →';
 
-          <a class="brands-menu" style="margin-top: 130px; margin-left: 33px;" href="https://www.youtube.com/channel/UCrybB4FG47hYvs1_8-Qw7rA/" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-youtube fa-xl"></i>
-            </div>
-          </a>
+          strip.append(left, nMeta);
+          container.appendChild(strip);
+        }
 
-          <a class="brands-menu" style="margin-top: 187px;" href="https://www.instagram.com/berkresmusic/" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-instagram fa-xl"></i>
-            </div>   
-          </a>
+        // 3. Weitere Releases (bis zu 3 Kacheln)
+        const moreWorks = works.slice(1, 4);
+        if (moreWorks.length) {
+          const section = document.createElement('section');
 
-          <a class="brands-menu" style="margin-top: 243px; margin-left: 36px;" href="https://www.tiktok.com/@berkresmusic" target="_blank">
-            <div style="color: var(--header-berkres-color); position: absolute; left: -18px; top: 40px; font-size: 20px;" class="logo">
-              <i class="fa-brands fa-tiktok fa-xl"></i>
-            </div>   
-          </a>
+          const head = document.createElement('div');
+          head.className = 'home-section-head';
 
-          <a style="margin-top: 15px; margin-right: 21px;" href="./news" class="home">News</a>
-          <a style="margin-top: 28px; margin-right: 21px;" href="./works" class="news">Works</a>
-          <a style="margin-top: 29px; margin-right: 21px;" href="./sheet-music" class="discography">Sheet Music</a>
-          <a style="margin-top: 27px; margin-right: 21px;" href="./about" class="about">About</a>
-          <a style="margin-top: 28px; margin-right: 21px;" href="./contact" class="contact">Contact</a>
+          const heading = document.createElement('div');
+          heading.className = 'home-section-title';
+          heading.textContent = 'Selected Works';
 
-        </div>
-      </div>
-    </div>
+          const allLink = document.createElement('a');
+          allLink.className = 'home-all-link';
+          allLink.href = 'works.html';
+          allLink.textContent = 'All Works →';
 
-    <div id="overlay"></div>
-    <div id="page-wrapper">
+          head.append(heading, allLink);
 
-      <div class="home-img">
-        
-        <picture>
-<!--           <source type="image/webp" srcset="WEBP/Banner-Spotify.webp"> -->
-          <img src="smaller-banners/Banner-Piano.jpg" class="home-img">
-        </picture>
-          
-        <div class="home-title"></div>
-      </div>
+          const grid = document.createElement('div');
+          grid.className = 'home-works-grid';
 
-      <div class="content">
-        <div>
-          <h1 class="home-heading">Happy to see you.</h1>
-        </div>
-        <div class="home-text">
-          <p>I'm glad you found my official artist website.
-            Here you'll find everything about my work as an artist, from current projects to sheet music.
-            I really enjoy creating music that goes beyond piano.
-            My work is known for its soft, unique piano sound, combined with a cloudy, atmospheric quality.
-            I draw inspiration from abstract paintings that hide the meaning behind it.
-          </p>
-        </div>
+          moreWorks.forEach(item => {
+            const card = document.createElement('a');
+            card.className = 'home-work-card';
+            card.href = resolveReleaseLink(item);
 
-        <div class="home-text">
-          <p>
-            If you'd like to learn more about me and my approach to music, then take a look at the <span style="font-variation-settings: 'wght' 700;">About</span> page.<br>
-            In the <span style="font-variation-settings: 'wght' 700;">Works</span> page, you can see all of my music in one place. Take your time to explore.<br>
-            Talking about music, the <span style="font-variation-settings: 'wght' 700;">News</span> page is where you can stay informed about my latest releases, upcoming videos and sheet music uploads.<br>
-            Want to play my music on your own piano? Visit the <span style="font-variation-settings: 'wght' 700;">Sheet Music</span> page to find everything you need.<br>
-            Lastly, if you have any questions or just want to say hello, don't hesitate to visit the <span style="font-variation-settings: 'wght' 700;">Contact</span> page.
-            There, you can reach out to me directly for any inquiries or collaborations.<br><br>
-            Thank you for visiting, and I hope you enjoy exploring my website!<br><br>
-          </p>
-        </div>
+            const cover = document.createElement('div');
+            cover.className = 'home-work-cover';
+            if (item.cover) {
+              const img = document.createElement('img');
+              img.src = item.cover;
+              img.alt = item.title || 'Release Cover';
+              cover.appendChild(img);
+            }
 
-        <div class="spotify-container">
-          <iframe style="border-radius: 8px" src="https://open.spotify.com/embed/artist/1CeZSOG4byIcylMssW7qM8?utm_source=generator&theme=0" width="100%" height="600" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        </div>
+            const wTitle = document.createElement('div');
+            wTitle.className = 'home-work-title';
+            wTitle.textContent = item.title || '';
 
-        <div>
-          <img class="signature" id="signature-image" src="LOGO-BLACK.png">
-        </div>
+            const rawParts = [item.catalog, item.format, item.year]
+              .flatMap(v => String(v || '').split('·'))
+              .map(s => s.trim())
+              .filter(Boolean);
 
-        <div class="footer">
-          <div class="link-logos">
-            <a href="https://open.spotify.com/intl-de/artist/1CeZSOG4byIcylMssW7qM8" target="_blank">
-              <div class="logo">
-                <i class="fa-brands fa-spotify fa-xl"></i>
-              </div>   
-            </a>
-    
-            <a href="https://music.apple.com/de/artist/berkres/1692165650" target="_blank">
-              <div class="logo">
-                <i class="fa-brands fa-apple fa-xl"></i>
-              </div>   
-            </a>
-    
-            <a href="https://www.youtube.com/channel/UCrybB4FG47hYvs1_8-Qw7rA/" target="_blank">
-              <div class="logo">
-                <i class="fa-brands fa-youtube fa-xl"></i>
-              </div>   
-            </a>
-    
-            <a href="https://www.instagram.com/berkresmusic/" target="_blank">
-              <div class="logo">
-                <i class="fa-brands fa-instagram fa-xl"></i>
-              </div>   
-            </a>
-    
-            <a href="https://www.tiktok.com/@berkresmusic" target="_blank">
-              <div class="logo">
-                <i class="fa-brands fa-tiktok fa-xl"></i>
-              </div>   
-            </a>
+            const subText = [...new Set(rawParts)].join(' · ');
+            const wSub = document.createElement('div');
+            wSub.className = 'home-work-sub';
+            wSub.textContent = subText;
 
-          </div>
-    
-          <div class="copyright">
-            <p>&copy 2025 Berkres Music. All rights reserved.</p>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <script src="darkmode.js"></script>
-    <script src="script.js"></script>
-
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        const wrapper = document.getElementById("page-wrapper");
-
-        // Create overlay
-        const overlay = document.createElement("div");
-        overlay.id = "overlay";
-        document.body.appendChild(overlay);
-
-        // Smooth fade-in (overlay disappears)
-        requestAnimationFrame(() => {
-          overlay.style.opacity = "0";
-        });
-
-        // Reveal content shortly after
-        setTimeout(() => {
-          wrapper.style.opacity = "1";
-          wrapper.style.transform = "translateY(0)";
-        }, 1000); // Adjust as needed
-
-        // Handle link clicks for fast fade-out
-        document.querySelectorAll("a").forEach(link => {
-          if (link.hostname !== location.hostname || link.target === "_blank") return;
-
-          link.addEventListener("click", (e) => {
-            e.preventDefault();
-            const href = link.href;
-
-            overlay.style.transition = "opacity 300ms ease-in"; // fast fade-out
-            overlay.style.opacity = "1"; // show overlay
-
-            setTimeout(() => {
-              window.location.href = href;
-            }, 300);
+            card.append(cover, wTitle, wSub);
+            grid.appendChild(card);
           });
-        });
-      });
 
-      // Hide overlay if coming from bfcache
-      window.addEventListener("pageshow", (event) => {
-        if (event.persisted) {
-          const overlay = document.getElementById("overlay");
-          if (overlay) overlay.style.opacity = "0";
+          section.append(head, grid);
+          container.appendChild(section);
         }
+      })
+      .catch(() => {
+        fullscreenHero.style.display = 'none';
+        container.innerHTML = '<p style="text-align:center;color:var(--text-muted);padding:4rem 0;">Content could not be loaded.</p>';
       });
-    </script>
-
-  </body>
+  </script>
+</body>
 </html>
