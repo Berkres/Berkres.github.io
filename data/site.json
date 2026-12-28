@@ -3,44 +3,58 @@
     {
       "id": "news-1",
       "title": "Stability",
-      "meta": "2026 · Single",
-      "image": "COVER-only-changed-one-thing.png",
-      "body": "work in progress"
+      "meta": "2026",
+      "image": "COVER-Stability.png",
+      "body": "Recorded and mixed in one late night sitting, contains only soft and cloudy electric piano and will very soon be available."
     },
     {
       "id": "news-2",
       "title": "only changed one thing",
-      "meta": "2026 · Single",
-      "image": "",
-      "body": "work in progress"
+      "meta": "2026",
+      "image": "COVER-only-changed-one-thing.png",
+      "body": "Enjoy this short but beautiful combination of soft, repetitive synth pads and improvised electric piano lines. Available wherever you stream music."
     }
   ],
   "works": [
     {
       "title": "Stability",
-      "year": "2026 · Single",
+      "year": "2026",
       "cover": "COVER-Stability.png",
-      "link": "#",
+      "link": "release.html?id=stability",
       "tracks": [],
-      "links": []
+      "links": [],
+      "id": "stability",
+      "format": "Single",
+      "catalog": "BKR003"
     },
     {
       "id": "only-changed-one-thing",
       "title": "only changed one thing",
-      "year": "2026 · Single",
+      "year": "2026",
       "cover": "COVER-only-changed-one-thing.png",
       "link": "release.html?id=only-changed-one-thing",
-      "tracks": [],
-      "links": [],
+      "tracks": [
+        {
+          "title": "only changed one thing",
+          "duration": "2:06"
+        }
+      ],
+      "links": [
+        {
+          "label": "Listen",
+          "url": "https://release.landr.com/991061779137"
+        }
+      ],
       "releaseDate": "29 October 2026",
-      "format": "BKR002 · Single",
+      "format": "Single",
       "duration": "2:06",
-      "description": "Only changed one thing - which is literally what I did with this release."
+      "description": "Only changed one thing - which is literally what I did with this release.",
+      "catalog": "BKR002"
     },
     {
       "id": "repeats",
       "title": "Repeats",
-      "year": "2026 · EP",
+      "year": "2026",
       "cover": "artwork-big/COVER_FRONT - Kopie.png",
       "link": "release.html?id=repeats",
       "tracks": [
@@ -68,39 +82,47 @@
       "links": [
         {
           "label": "Listen",
-          "url": "https://open.spotify.com/intl-de/album/7dWMSiOCXcCZqwaNlUkOup"
+          "url": "https://artists.landr.com/991048049550"
         }
       ],
-      "format": "BKR001 · EP",
+      "format": "EP",
       "releaseDate": "14 August 2026",
       "duration": "17:46",
-      "artworkNotes": "",
-      "description": "The initial idea for this EP was a completely different one than what it ended up being: It all began when I recorded my felted upright piano with the low quality of my iPhone 12's microphone. At first, I liked the sound, despite the awful quality, but slowly, it became something that kept disturbing me from actually focusing on creating the musical soundscapes. Actually, just so you know me better, this is the usual experience when I am trying my best to be creative.\n\nEventually, the perfectionism beat me and I decided to scrap the idea of making a \"Lo-Fi\"-sounding felt piano EP. However, instead of starting all over again, I played around with the \"awful\" recordings. A ton of reverb, delay, you name it... After slowing one of those recordings down to about half the speed, the background ambience for the later named track \"Remind Me\" was born. I then proceeded to overdub some synth pads and electric piano and slowly, the idea for the EP cristalized. \n\nEvery one of the five tracks from \"Repeats\" contains snippets of the iPhone microphone recordings, with overdubbed ambience layers and occasional electric piano tinkering for more rhythmical moments.\n\nThis EP, analogically to when I worked on it, is especially made for late night listens."
+      "description": "The initial idea for this EP was a completely different one than what it ended up being: It all began when I recorded my felted upright piano with the low quality of my iPhone 12's microphone. At first, I liked the sound, despite the awful quality, but slowly, it became something that kept disturbing me from actually focusing on creating the musical soundscapes. Actually, just so you know me better, this is the usual experience when I am trying my best to be creative.\n\nEventually, the perfectionism beat me and I decided to scrap the idea of making a \"Lo-Fi\"-sounding felt piano EP. However, instead of starting all over again, I played around with the \"awful\" recordings. A ton of reverb, delay, you name it... After slowing one of those recordings down to about half the speed, the background ambience for the later named track \"Remind Me\" was born. I then proceeded to overdub some synth pads and electric piano and slowly, the idea for the EP cristalized. \n\nEvery one of the five tracks from \"Repeats\" contains snippets of the iPhone microphone recordings, with overdubbed ambience layers and occasional electric piano tinkering for more rhythmical moments.\n\nThis EP, analogically to when I worked on it, is especially made for late night listens.",
+      "catalog": "BKR001"
     }
   ],
   "store": [
     {
-      "id": "store-1",
-      "title": "Stability",
-      "meta": "2026 · Single · 01:45",
-      "cover": "COVER-Stability.png",
-      "description": "Soft electric piano \"rain\"",
-      "sheetLink": "#",
-      "vinylLink": "#"
-    },
-    {
-      "id": "store-2",
-      "title": "Repeats",
-      "meta": "2026 · EP · 17:36",
-      "cover": "artwork-big/COVER_FRONT - Kopie.png",
-      "description": "work in progress",
-      "sheetLink": "#",
-      "vinylLink": "#"
+      "id": "PB001",
+      "catalog": "PB001",
+      "title": "Berkres' Piano",
+      "category": "Print",
+      "price": "from 20 €",
+      "images": [
+        "store/Preview-PB001.png",
+        "store/Zoom01-PB001.png",
+        "store/Zoom02-PB001.png"
+      ],
+      "description": "Cinematic black and white camera shot of my upright piano.",
+      "variants": [
+        {
+          "label": "DIN A2",
+          "price": "28 €",
+          "link": ""
+        },
+        {
+          "label": "DIN A3",
+          "price": "20 €",
+          "link": ""
+        }
+      ]
     }
   ],
   "about": {
-    "textTop": "work in progress",
-    "image": "",
-    "textBottom": "work in progress"
+    "textTop": "First of all, I am very happy to know that you're taking your time to read all of this stuff. Really means a lot to me, since through this page you get to know me better. \"Berkres\" is my artist name, still hard to pronounce for some, but way easier than my real name: Berk Hyuseinov. My artist name wasn't really intended to be \"used\" seriously, just an online username to which I simply added three random letters: r, e and s. Over the years I kept this name until eventually it was so established in my mind that I made it my \"serious\" artist name.\n\nThe piano and I became friends when I was 7 years old. I started playing all of the \"overplayed\" pieces of classical music like \"Für Elise\", \"River flows in you\". My joy towards piano playing was at its lowest point at around 12 years of age - I almost stopped attending classes - but sticked with it nevertheless. Today, I can say that I'm unexplicably glad that I did, otherwise I possibly wouldn't even have anything to do with music from that point on.\n\nMany years the only thing I played on the piano were classical pieces, thus no improvisation whatsoever. At some point a specific chord my fingers produced sounded so inspirational that I began playing around with that sound and from there I began composing my own pieces.\nInitially published on YouTube, later Spotify. A one year break made me doubt my past releases so I took everything down and made room for my first \"real\" EP called \"Repeats\".\n\nIf you want to know more about my philosophy on music (and basically life in general), go ahead and read on below the photo.",
+    "image": "about/Candle.png",
+    "textBottom": "work in progress",
+    "imageBottom": "about/Leaves.png"
   }
 }
