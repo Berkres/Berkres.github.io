@@ -12,6 +12,7 @@
 
     .nav-mobile-btn {
       display: none;
+      position: relative;
       background: transparent;
       border: none;
       color: #242425;
@@ -26,11 +27,54 @@
       transition: opacity 0.2s ease;
     }
 
-    .nav-mobile-btn:hover {
+    .nav-mobile-btn:hover { opacity: 0.6; }
+
+    /* Desktop Cart (rechts gepinnt, damit die Mitte zentriert bleibt) */
+    .nav-cart-link {
+      position: fixed;
+      top: 0;
+      right: 1.75rem;
+      height: var(--nav-height, 64px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #242425;
+      text-decoration: none;
+      z-index: 250;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-cart-link:hover {
       opacity: 0.6;
     }
 
-    /* Fullscreen Overlay in der Navbar-Farbe (weiß) – unterhalb der Navbar */
+    .cart-badge {
+      position: absolute;
+      top: 12px;
+      right: -8px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #18181b;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 17px;
+      text-align: center;
+      display: none;
+    }
+
+    /* Positionierung im mobilen 40x40-Button */
+    .nav-mobile-btn .cart-badge {
+      top: 2px;
+      right: 0;
+    }
+
+    .cart-badge.is-visible {
+      display: inline-block;
+    }
+
     .mobile-menu-overlay {
       position: fixed;
       inset: 0;
@@ -72,19 +116,11 @@
       color: #000000;
     }
 
-    body.menu-open {
-      overflow: hidden;
-    }
+    body.menu-open { overflow: hidden; }
 
-    .menu-icon-close {
-      display: none;
-    }
-    .nav-menu-toggle.is-open .menu-icon-open {
-      display: none;
-    }
-    .nav-menu-toggle.is-open .menu-icon-close {
-      display: block;
-    }
+    .menu-icon-close { display: none; }
+    .nav-menu-toggle.is-open .menu-icon-open { display: none; }
+    .nav-menu-toggle.is-open .menu-icon-close { display: block; }
 
     @media (max-width: 768px) {
       .navbar {
@@ -93,13 +129,137 @@
         gap: 0;
         z-index: 200;
       }
+      .navbar .nav-link,
+      .nav-cart-link { display: none; }
+      .nav-mobile-btn { display: inline-flex; }
+    }
 
-      .navbar .nav-link {
-        display: none;
+    /* ===================== */
+    /* STORE CATALOG         */
+    /* ===================== */
+
+    .store-page {
+      background: var(--bg-row-1);
+      color: var(--text-main);
+      padding: 4.5rem 1.5rem 5.5rem;
+      min-height: 60vh;
+    }
+
+    .store-inner {
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .store-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      margin-bottom: 2.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+    }
+
+    .store-head-label {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .store-count {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .store-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.25rem 1.5rem;
+    }
+
+    .store-card {
+      text-decoration: none;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .store-cover {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      background: #1a1a1c;
+      margin-bottom: 0.85rem;
+    }
+
+    .store-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .store-card:hover .store-cover img {
+      transform: scale(1.03);
+    }
+
+    .store-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .store-item-title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .store-item-price {
+      font-size: 0.92rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .store-item-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .store-empty {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 4rem 0;
+      font-size: 0.98rem;
+    }
+
+    @media (max-width: 860px) {
+      .store-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.75rem 1.15rem;
       }
+    }
 
-      .nav-mobile-btn {
-        display: inline-flex;
+    @media (max-width: 768px) {
+      .store-page { padding: 3.5rem 1.25rem 4rem; }
+    }
+
+    @media (max-width: 520px) {
+      .store-grid {
+        grid-template-columns: 1fr;
+        gap: 2rem;
       }
     }
 
@@ -125,22 +285,9 @@
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
 
-    .footer-brand {
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
-    }
-
-    .footer-brand img {
-      filter: invert(1);
-      opacity: 0.9;
-    }
-
-    .footer-tagline {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      max-width: 300px;
-    }
+    .footer-brand { display: flex; flex-direction: column; gap: 0.75rem; }
+    .footer-brand img { filter: invert(1); opacity: 0.9; }
+    .footer-tagline { color: var(--text-muted); font-size: 0.9rem; max-width: 300px; }
 
     .footer-col h3 {
       font-size: 0.8rem;
@@ -150,23 +297,9 @@
       margin-bottom: 0.9rem;
     }
 
-    .footer-links {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .footer-links a {
-      color: #b5b5bd;
-      text-decoration: none;
-      font-size: 0.92rem;
-      transition: color 0.2s ease;
-    }
-
-    .footer-links a:hover {
-      color: #ffffff;
-    }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-links a { color: #b5b5bd; text-decoration: none; font-size: 0.92rem; transition: color 0.2s ease; }
+    .footer-links a:hover { color: #ffffff; }
 
     .footer-bottom {
       max-width: 1040px;
@@ -180,31 +313,17 @@
       color: var(--text-muted);
     }
 
-    .footer-legal {
-      display: flex;
-      gap: 1.25rem;
-    }
-
-    .footer-legal a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .footer-legal a:hover {
-      color: #ffffff;
-    }
+    .footer-legal { display: flex; gap: 1.25rem; }
+    .footer-legal a { color: inherit; text-decoration: none; }
+    .footer-legal a:hover { color: #ffffff; }
 
     @media (max-width: 768px) {
-      .footer-inner {
-        grid-template-columns: 1fr;
-        gap: 2rem;
-      }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
     }
   </style>
 </head>
 <body>
   <nav class="navbar">
-    <!-- Mobile Links: Menü-Button -->
     <button
       type="button"
       class="nav-mobile-btn nav-menu-toggle"
@@ -224,30 +343,37 @@
       </svg>
     </button>
 
-    <!-- Desktop Links -->
     <a href="news.html" class="nav-link">News</a>
     <a href="works.html" class="nav-link">Works</a>
 
-    <!-- Logo -->
-    <a href="https://berkresmusic.com" class="nav-logo">
+    <a href="index.html" class="nav-logo">
       <img src="LOGO-BLACK.svg" width="40" height="40" alt="Berkres Logo">
     </a>
 
-    <!-- Desktop Links -->
-    <a href="store.html" class="nav-link active">Store</a>
+    <a href="store.html" class="nav-link active" aria-current="page">Store</a>
     <a href="about.html" class="nav-link">About</a>
 
-    <!-- Mobile Rechts: Warenkorb-Icon -->
+    <!-- Desktop Rechts: gepinntes Warenkorb-Icon -->
+    <a href="cart.html" class="nav-cart-link" aria-label="Warenkorb">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span class="cart-badge js-cart-badge" id="cartBadge">0</span>
+    </a>
+
+    <!-- Mobile Rechts: Warenkorb-Icon mit Badge -->
     <a href="cart.html" class="nav-mobile-btn" aria-label="Warenkorb">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="9" cy="21" r="1"></circle>
         <circle cx="20" cy="21" r="1"></circle>
         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
       </svg>
+      <span class="cart-badge js-cart-badge" id="cartBadgeMobile">0</span>
     </a>
   </nav>
 
-  <!-- Fullscreen Mobile Overlay -->
   <div class="mobile-menu-overlay" id="mobileMenu" aria-hidden="true">
     <a href="news.html" class="mobile-menu-link">News</a>
     <a href="works.html" class="mobile-menu-link">Works</a>
@@ -258,8 +384,8 @@
   <section class="hero">
     <div class="hero-overlay">
       <picture style="filter: brightness(80%);">
-        <source type="image/webp" srcset="WEBP/leftview.webp">
-        <img src="smaller-banners/leftview.png" class="home-img" alt="Berkres Music Store Banner">
+        <source type="image/webp" srcset="WEBP/keyboard.webp">
+        <img src="smaller-banners/keyboard.png" class="home-img" alt="Berkres Music Store Banner">
       </picture>
     </div>
     <div class="hero-content">
@@ -267,12 +393,20 @@
     </div>
   </section>
 
-  <main class="works" id="store-container"></main>
+  <main class="store-page">
+    <div class="store-inner">
+      <div class="store-head">
+        <span class="store-head-label">Available Editions</span>
+        <span class="store-count" id="store-count"></span>
+      </div>
+      <div class="store-grid" id="store-grid"></div>
+    </div>
+  </main>
 
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-brand">
-        <a href="https://berkresmusic.com" aria-label="Berkres Music Startseite">
+        <a href="index.html" aria-label="Berkres Music Startseite">
           <img src="LOGO-BLACK.svg" width="42" height="42" alt="Berkres Logo">
         </a>
         <p class="footer-tagline">
@@ -309,7 +443,6 @@
   </footer>
 
   <script>
-    // Mobile Menü Toggle
     const menuToggle = document.getElementById('menuToggle');
     const mobileMenu = document.getElementById('mobileMenu');
 
@@ -332,67 +465,122 @@
       }
     });
 
-    // Inhalte aus data/site.json laden
+    // Cart-Badge (Desktop + Mobile) aus localStorage synchronisieren
+    function updateCartBadge() {
+      const badges = document.querySelectorAll('.js-cart-badge');
+      if (!badges.length) return;
+      let count = 0;
+      try {
+        const cart = JSON.parse(localStorage.getItem('berkres_cart') || '[]');
+        if (Array.isArray(cart)) {
+          count = cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+        }
+      } catch {}
+      badges.forEach(badge => {
+        badge.textContent = String(count);
+        badge.classList.toggle('is-visible', count > 0);
+      });
+    }
+
+    updateCartBadge();
+    window.addEventListener('storage', updateCartBadge);
+
+    function slugify(str) {
+      return String(str || '')
+        .toLowerCase()
+        .trim()
+        .replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-+|-+$/g, '');
+    }
+
+    function getProductCover(item) {
+      if (Array.isArray(item.images) && item.images.length) {
+        const first = item.images.find(src => typeof src === 'string' ? src.trim() : src && src.url);
+        if (first) return typeof first === 'string' ? first.trim() : first.url;
+      }
+      return item.cover || '';
+    }
+
+    function getProductPrice(item) {
+      if (item.price && String(item.price).trim()) return String(item.price).trim();
+      if (Array.isArray(item.variants) && item.variants.length) {
+        const prices = item.variants.map(v => v && v.price).filter(Boolean);
+        if (prices.length === 1) return prices[0];
+        if (prices.length > 1) return `from ${prices[0]}`;
+      }
+      return '';
+    }
+
+    const grid = document.getElementById('store-grid');
+    const countEl = document.getElementById('store-count');
+
     fetch('data/site.json', { cache: 'no-store' })
       .then(r => r.json())
       .then(data => {
-        const container = document.getElementById('store-container');
-        container.innerHTML = '';
-        (data.store || []).forEach(item => {
-          const section = document.createElement('section');
-          section.className = 'work-row';
+        const items = Array.isArray(data.store) ? data.store : [];
+        countEl.textContent = items.length ? `${items.length} ${items.length === 1 ? 'Item' : 'Items'}` : '';
+        grid.innerHTML = '';
 
-          const inner = document.createElement('div');
-          inner.className = 'work-inner';
+        if (!items.length) {
+          grid.innerHTML = '<p class="store-empty" style="grid-column:1/-1;">No items in store yet.</p>';
+          return;
+        }
 
-          const art = document.createElement('div');
-          art.className = 'album-art';
-          if (item.cover) {
+        items.forEach((item, index) => {
+          const id = (item.id && String(item.id).trim()) || slugify(item.title) || String(index);
+          const href = `product.html?id=${encodeURIComponent(id)}`;
+          const cover = getProductCover(item);
+          const price = getProductPrice(item);
+          const subText = [item.catalog, item.category]
+            .map(v => String(v || '').trim())
+            .filter(Boolean)
+            .join(' · ');
+
+          const card = document.createElement('a');
+          card.className = 'store-card';
+          card.href = href;
+
+          const coverBox = document.createElement('div');
+          coverBox.className = 'store-cover';
+          if (cover) {
             const img = document.createElement('img');
-            img.src = item.cover;
-            img.alt = item.title || '';
-            art.appendChild(img);
+            img.src = cover;
+            img.alt = item.title || 'Store Product';
+            img.loading = 'lazy';
+            coverBox.appendChild(img);
           }
 
-          const info = document.createElement('div');
-          info.className = 'work-info';
+          const metaRow = document.createElement('div');
+          metaRow.className = 'store-meta-row';
 
-          const h2 = document.createElement('h2');
-          h2.textContent = item.title || '';
+          const titleEl = document.createElement('div');
+          titleEl.className = 'store-item-title';
+          titleEl.textContent = item.title || 'Untitled';
 
-          const meta = document.createElement('div');
-          meta.className = 'work-meta';
-          meta.textContent = item.meta || '';
+          metaRow.appendChild(titleEl);
 
-          const desc = document.createElement('p');
-          desc.className = 'work-description';
-          desc.textContent = item.description || '';
-
-          const links = document.createElement('div');
-          links.className = 'work-links';
-
-          if (item.sheetLink) {
-            const a = document.createElement('a');
-            a.href = item.sheetLink;
-            const btn = document.createElement('button');
-            btn.textContent = 'Sheet Music';
-            a.appendChild(btn);
-            links.appendChild(a);
-          }
-          if (item.vinylLink) {
-            const a = document.createElement('a');
-            a.href = item.vinylLink;
-            const btn = document.createElement('button');
-            btn.textContent = 'Vinyl';
-            a.appendChild(btn);
-            links.appendChild(a);
+          if (price) {
+            const priceEl = document.createElement('div');
+            priceEl.className = 'store-item-price';
+            priceEl.textContent = price;
+            metaRow.appendChild(priceEl);
           }
 
-          info.append(h2, meta, desc, links);
-          inner.append(art, info);
-          section.appendChild(inner);
-          container.appendChild(section);
+          card.append(coverBox, metaRow);
+
+          if (subText) {
+            const subEl = document.createElement('div');
+            subEl.className = 'store-item-sub';
+            subEl.textContent = subText;
+            card.appendChild(subEl);
+          }
+
+          grid.appendChild(card);
         });
+      })
+      .catch(() => {
+        grid.innerHTML = '<p class="store-empty" style="grid-column:1/-1;">Store could not be loaded.</p>';
       });
   </script>
 </body>

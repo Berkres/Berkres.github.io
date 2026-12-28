@@ -12,6 +12,7 @@
 
     .nav-mobile-btn {
       display: none;
+      position: relative;
       background: transparent;
       border: none;
       color: #242425;
@@ -27,6 +28,48 @@
     }
 
     .nav-mobile-btn:hover { opacity: 0.6; }
+
+    /* Desktop Cart (rechts gepinnt, damit die Mitte zentriert bleibt) */
+    .nav-cart-link {
+      position: fixed;
+      top: 0;
+      right: 1.75rem;
+      height: var(--nav-height, 64px);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #242425;
+      text-decoration: none;
+      z-index: 250;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-cart-link:hover { opacity: 0.6; }
+
+    .cart-badge {
+      position: absolute;
+      top: 12px;
+      right: -8px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #18181b;
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      line-height: 17px;
+      text-align: center;
+      display: none;
+    }
+
+    /* Positionierung im mobilen 40x40-Button */
+    .nav-mobile-btn .cart-badge {
+      top: 2px;
+      right: 0;
+    }
+
+    .cart-badge.is-visible { display: inline-block; }
 
     .mobile-menu-overlay {
       position: fixed;
@@ -82,7 +125,8 @@
         gap: 0;
         z-index: 200;
       }
-      .navbar .nav-link { display: none; }
+      .navbar .nav-link,
+      .nav-cart-link { display: none; }
       .nav-mobile-btn { display: inline-flex; }
     }
 
@@ -359,12 +403,24 @@
     <a href="store.html" class="nav-link">Store</a>
     <a href="about.html" class="nav-link">About</a>
 
+    <!-- Desktop Rechts: gepinntes Warenkorb-Icon -->
+    <a href="cart.html" class="nav-cart-link" aria-label="Warenkorb">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="9" cy="21" r="1"></circle>
+        <circle cx="20" cy="21" r="1"></circle>
+        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+      </svg>
+      <span class="cart-badge js-cart-badge" id="cartBadge">0</span>
+    </a>
+
+    <!-- Mobile Rechts: Warenkorb-Icon mit Badge -->
     <a href="cart.html" class="nav-mobile-btn" aria-label="Warenkorb">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
         <circle cx="9" cy="21" r="1"></circle>
         <circle cx="20" cy="21" r="1"></circle>
         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
       </svg>
+      <span class="cart-badge js-cart-badge" id="cartBadgeMobile">0</span>
     </a>
   </nav>
 
@@ -419,6 +475,7 @@
   </footer>
 
   <script>
+    const CART_KEY = 'berkres_cart';
     const menuToggle = document.getElementById('menuToggle');
     const mobileMenu = document.getElementById('mobileMenu');
 
@@ -440,6 +497,26 @@
         setMenuOpen(false);
       }
     });
+
+    // Cart-Badge (Desktop + Mobile) aus localStorage synchronisieren
+    function updateCartBadge() {
+      const badges = document.querySelectorAll('.js-cart-badge');
+      if (!badges.length) return;
+      let count = 0;
+      try {
+        const cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]');
+        if (Array.isArray(cart)) {
+          count = cart.reduce((sum, item) => sum + (Number(item.qty) || 1), 0);
+        }
+      } catch {}
+      badges.forEach(badge => {
+        badge.textContent = String(count);
+        badge.classList.toggle('is-visible', count > 0);
+      });
+    }
+
+    updateCartBadge();
+    window.addEventListener('storage', updateCartBadge);
 
     const params = new URLSearchParams(window.location.search);
     const releaseId = params.get('id');
