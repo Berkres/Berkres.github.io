@@ -99,6 +99,7 @@
       "title": "Berkres' Piano",
       "category": "Print",
       "price": "from 20 €",
+      "showSignaturePosition": true,
       "images": [
         "store/Preview-PB001.png",
         "store/Zoom01-PB001.png",
@@ -107,14 +108,32 @@
       "description": "Cinematic black and white camera shot of my upright piano.",
       "variants": [
         {
-          "label": "DIN A2",
-          "price": "28 €",
-          "link": ""
+          "label": "DIN A2 · Unsigned",
+          "price": "25 €",
+          "link": "",
+          "signing": "unsigned",
+          "recommended": false
         },
         {
-          "label": "DIN A3",
-          "price": "20 €",
-          "link": ""
+          "label": "DIN A2 · Signed",
+          "price": "30 €",
+          "link": "",
+          "signing": "signed",
+          "recommended": true
+        },
+        {
+          "label": "DIN A3 · Unsigned",
+          "price": "18 €",
+          "link": "",
+          "signing": "unsigned",
+          "recommended": false
+        },
+        {
+          "label": "DIN A3 · Signed",
+          "price": "22 €",
+          "link": "",
+          "signing": "signed",
+          "recommended": false
         }
       ]
     }
