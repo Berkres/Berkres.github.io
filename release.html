@@ -621,7 +621,7 @@
           dateEl.textContent = item.releaseDate;
           meta.appendChild(dateEl);
         }
-        const formatText = [item.format, item.duration].filter(Boolean).join(' · ');
+        const formatText = [item.catalog, item.format, item.duration].filter(Boolean).join(' · ');
         if (formatText) {
           const formatEl = document.createElement('div');
           formatEl.className = 'release-format';
