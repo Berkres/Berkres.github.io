@@ -25,7 +25,8 @@
       "links": [],
       "id": "stability",
       "format": "Single",
-      "catalog": "BKR003"
+      "catalog": "BKR003",
+      "listenLinks": []
     },
     {
       "id": "only-changed-one-thing",
@@ -42,14 +43,41 @@
       "links": [
         {
           "label": "Listen",
-          "url": "https://release.landr.com/991061779137"
+          "url": "https://berkresmusic.com/listen.html?id=only-changed-one-thing"
         }
       ],
       "releaseDate": "29 October 2026",
       "format": "Single",
       "duration": "2:06",
       "description": "Only changed one thing - which is literally what I did with this release.",
-      "catalog": "BKR002"
+      "catalog": "BKR002",
+      "listenLinks": [
+        {
+          "platform": "spotify",
+          "label": "Spotify",
+          "url": "https://open.spotify.com/intl-de/album/78p3mEiGtJSulzwFgAASm9?si=1&nd=1&dlsi=ab7ac5b92d694cad"
+        },
+        {
+          "platform": "apple",
+          "label": "Apple Music",
+          "url": "https://music.apple.com/de/album/only-changed-one-thing-single/6828557932"
+        },
+        {
+          "platform": "amazon",
+          "label": "Amazon Music",
+          "url": "https://music.amazon.com/albums/B0HPR128GR?ref=dm_ff_amazonmusic_3p&tag=featurefm-20"
+        },
+        {
+          "platform": "youtube",
+          "label": "YouTube Music",
+          "url": "https://music.youtube.com/playlist?list=OLAK5uy_lmusPErSkmBjwYNd9yM2oNseQv8MQ-i_s"
+        },
+        {
+          "platform": "tidal",
+          "label": "Tidal",
+          "url": "https://tidal.com/album/only-changed-one-thing/574410613"
+        }
+      ]
     },
     {
       "id": "repeats",
@@ -82,14 +110,41 @@
       "links": [
         {
           "label": "Listen",
-          "url": "https://artists.landr.com/991048049550"
+          "url": "https://berkresmusic.com/listen.html?id=repeats"
         }
       ],
       "format": "EP",
       "releaseDate": "14 August 2026",
       "duration": "17:46",
       "description": "The initial idea for this EP was a completely different one than what it ended up being: It all began when I recorded my felted upright piano with the low quality of my iPhone 12's microphone. At first, I liked the sound, despite the awful quality, but slowly, it became something that kept disturbing me from actually focusing on creating the musical soundscapes. Actually, just so you know me better, this is the usual experience when I am trying my best to be creative.\n\nEventually, the perfectionism beat me and I decided to scrap the idea of making a \"Lo-Fi\"-sounding felt piano EP. However, instead of starting all over again, I played around with the \"awful\" recordings. A ton of reverb, delay, you name it... After slowing one of those recordings down to about half the speed, the background ambience for the later named track \"Remind Me\" was born. I then proceeded to overdub some synth pads and electric piano and slowly, the idea for the EP cristalized. \n\nEvery one of the five tracks from \"Repeats\" contains snippets of the iPhone microphone recordings, with overdubbed ambience layers and occasional electric piano tinkering for more rhythmical moments.\n\nThis EP, analogically to when I worked on it, is especially made for late night listens.",
-      "catalog": "BKR001"
+      "catalog": "BKR001",
+      "listenLinks": [
+        {
+          "platform": "spotify",
+          "label": "Spotify",
+          "url": "https://open.spotify.com/intl-de/album/7dWMSiOCXcCZqwaNlUkOup?si=8BxHvs19SUit7QZMDh5CBQ"
+        },
+        {
+          "platform": "apple",
+          "label": "Apple Music",
+          "url": "https://music.apple.com/de/album/repeats-ep/6801736603"
+        },
+        {
+          "platform": "amazon",
+          "label": "Amazon Music",
+          "url": "https://music.amazon.de/albums/B0HFBK1GV3?ref=dm_sh_PCK4r06wZwSH9AZr9SuC9F54r"
+        },
+        {
+          "platform": "youtube",
+          "label": "YouTube Music",
+          "url": "https://music.youtube.com/playlist?list=OLAK5uy_kdDVc_QeZy87aKovhs3G4fwhSLKPg8Qmo"
+        },
+        {
+          "platform": "tidal",
+          "label": "Tidal",
+          "url": "https://tidal.com/album/552520165/u"
+        }
+      ]
     }
   ],
   "store": [
