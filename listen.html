@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Listen | Berkres Music</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg-row-1, #f4f4f5);
+      color: var(--text-main, #18181b);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.25rem 1.25rem 2rem;
+      font-family: 'BD-Lifeless', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    .listen-card {
+      width: 100%;
+      max-width: 380px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .listen-brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.25rem;
+      opacity: 0.72;
+      transition: opacity 0.18s ease;
+    }
+
+    .listen-brand:hover {
+      opacity: 1;
+    }
+
+    .listen-brand img {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    .listen-cover {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #1a1a1c;
+      overflow: hidden;
+      margin-bottom: 1.5rem;
+    }
+
+    .listen-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .listen-title {
+      font-family: 'BD-Lifeless', sans-serif;
+      font-size: clamp(1.5rem, 5vw, 1.9rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 1.65rem;
+      color: var(--text-main, #18181b);
+    }
+
+    .platform-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .platform-btn {
+      font-family: 'BD-Lifeless', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      width: 100%;
+      padding: 0.9rem 1.25rem;
+      background: var(--btn-bg, #3f3f46);
+      color: var(--btn-fg, #ffffff);
+      border: 1px solid var(--btn-border, rgba(0, 0, 0, 0.08));
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      border-radius: 3px;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+
+    .platform-btn:hover {
+      filter: brightness(0.95);
+      transform: translateY(-1px);
+    }
+
+    /* Hellere, gedämpfte Editorial-Farben */
+    .platform-btn[data-platform="spotify"] {
+      --btn-bg: #3b6e52;
+      --btn-fg: #f4faf6;
+      --btn-border: rgba(59, 110, 82, 0.25);
+    }
+
+    .platform-btn[data-platform="apple"] {
+      --btn-bg: #7a4b5d;
+      --btn-fg: #fdf5f8;
+      --btn-border: rgba(122, 75, 93, 0.25);
+    }
+
+    .platform-btn[data-platform="youtube"] {
+      --btn-bg: #8f4343;
+      --btn-fg: #fdf5f5;
+      --btn-border: rgba(143, 67, 67, 0.25);
+    }
+
+    .platform-btn[data-platform="amazon"] {
+      --btn-bg: #3c5f78;
+      --btn-fg: #f3f8fb;
+      --btn-border: rgba(60, 95, 120, 0.25);
+    }
+
+    .platform-btn[data-platform="tidal"] {
+      --btn-bg: #323238;
+      --btn-fg: #ffffff;
+      --btn-border: rgba(50, 50, 56, 0.25);
+    }
+
+    .platform-btn[data-platform="soundcloud"] {
+      --btn-bg: #9c5a34;
+      --btn-fg: #fef7f2;
+      --btn-border: rgba(156, 90, 52, 0.25);
+    }
+
+    .platform-btn[data-platform="bandcamp"] {
+      --btn-bg: #3b6f7a;
+      --btn-fg: #f2fafb;
+      --btn-border: rgba(59, 111, 122, 0.25);
+    }
+
+    .platform-btn[data-platform="custom"] {
+      --btn-bg: #52525b;
+      --btn-fg: #ffffff;
+      --btn-border: rgba(82, 82, 91, 0.25);
+    }
+
+    .platform-icon {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .listen-empty {
+      color: var(--text-muted, #71717a);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <main class="listen-card" id="listenCard"></main>
+
+  <script>
+    const PLATFORM_LABELS = {
+      spotify: 'Spotify',
+      apple: 'Apple Music',
+      youtube: 'YouTube Music',
+      amazon: 'Amazon Music',
+      tidal: 'Tidal',
+      soundcloud: 'SoundCloud',
+      bandcamp: 'Bandcamp'
+    };
+
+    const PLATFORM_ICONS = {
+      spotify: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M7.5 9.5c3.2-.8 6.8-.6 9.6.8M8.3 12.6c2.6-.6 5.4-.4 7.7.7M9.2 15.5c2-.4 4-.3 5.8.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+      apple: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M16.6 12.7c0-2.1 1.7-3.1 1.8-3.2-1-1.4-2.5-1.6-3-1.7-1.3-.1-2.5.8-3.1.8-.6 0-1.6-.8-2.7-.7-1.4 0-2.7.8-3.4 2-1.5 2.5-.4 6.2 1 8.2.7 1 1.5 2.1 2.6 2 1-.1 1.4-.7 2.7-.7 1.2 0 1.6.7 2.7.7 1.1 0 1.8-1 2.5-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.3-.9-2.3-3.1zM14.4 6.5c.6-.7 1-1.7.9-2.7-.9 0-2 .6-2.6 1.3-.5.6-1 1.6-.9 2.6 1 .1 2-.5 2.6-1.2z"/></svg>',
+      youtube: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9.5"/><polygon points="10.2,8.4 16,12 10.2,15.6" fill="currentColor" stroke="none"/></svg>',
+      amazon: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5.5 14.5c3.8 2.8 9.2 2.8 13 0"/><path d="M16.5 12.5l2.2 2-1 2.5"/></svg>',
+      tidal: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M12 4.5l2.8 2.8L12 10.1 9.2 7.3 12 4.5zm-5.6 5.6l2.8 2.8-2.8 2.8-2.8-2.8 2.8-2.8zm11.2 0l2.8 2.8-2.8 2.8-2.8-2.8 2.8-2.8zM12 15.7l2.8 2.8L12 21.3l-2.8-2.8 2.8-2.8z"/></svg>',
+      soundcloud: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 17v-4M7.5 17V10M11 17V8.5M14.5 11v6h4.2a2.3 2.3 0 0 0 .2-4.6A4 4 0 0 0 14.5 11z"/></svg>',
+      bandcamp: '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><path d="M3 17.5L8.2 6.5H21l-5.2 11H3z"/></svg>',
+      custom: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="10.5,8.8 15.8,12 10.5,15.2" fill="currentColor" stroke="none"/></svg>'
+    };
+
+    function detectPlatform(entry) {
+      const raw = String(entry.platform || '').toLowerCase();
+      if (PLATFORM_ICONS[raw]) return raw;
+      const hay = `${entry.label || ''} ${entry.url || ''}`.toLowerCase();
+      if (hay.includes('spotify')) return 'spotify';
+      if (hay.includes('apple')) return 'apple';
+      if (hay.includes('youtube')) return 'youtube';
+      if (hay.includes('amazon')) return 'amazon';
+      if (hay.includes('tidal')) return 'tidal';
+      if (hay.includes('soundcloud')) return 'soundcloud';
+      if (hay.includes('bandcamp')) return 'bandcamp';
+      return 'custom';
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    const releaseId = (params.get('id') || '').trim().toLowerCase();
+    const card = document.getElementById('listenCard');
+
+    fetch('data/site.json', { cache: 'no-store' })
+      .then(r => r.json())
+      .then(data => {
+        const works = Array.isArray(data.works) ? data.works : [];
+        const item = releaseId
+          ? works.find(w => (w.id || '').toLowerCase() === releaseId)
+          : works[0];
+
+        if (!item) {
+          card.innerHTML = '<p class="listen-empty">Release not found.</p>';
+          return;
+        }
+
+        document.title = `${item.title || 'Listen'} | Berkres Music`;
+
+        const brandLink = document.createElement('a');
+        brandLink.className = 'listen-brand';
+        brandLink.href = 'https://berkresmusic.com';
+        brandLink.setAttribute('aria-label', 'Berkres Music Startseite');
+        const brandImg = document.createElement('img');
+        brandImg.src = 'LOGO-BLACK.svg';
+        brandImg.width = 28;
+        brandImg.height = 28;
+        brandImg.alt = 'Berkres Logo';
+        brandLink.appendChild(brandImg);
+        card.appendChild(brandLink);
+
+        if (item.cover) {
+          const coverWrap = document.createElement('div');
+          coverWrap.className = 'listen-cover';
+          const img = document.createElement('img');
+          img.src = item.cover;
+          img.alt = item.title || 'Release Cover';
+          coverWrap.appendChild(img);
+          card.appendChild(coverWrap);
+        }
+
+        const title = document.createElement('h1');
+        title.className = 'listen-title';
+        title.textContent = item.title || '';
+        card.appendChild(title);
+
+        const listenLinks = Array.isArray(item.listenLinks)
+          ? item.listenLinks.filter(l => l && l.url && String(l.url).trim())
+          : [];
+
+        if (listenLinks.length) {
+          const list = document.createElement('div');
+          list.className = 'platform-list';
+
+          listenLinks.forEach(entry => {
+            const platform = detectPlatform(entry);
+            const label = (entry.label && String(entry.label).trim())
+              || PLATFORM_LABELS[platform]
+              || 'Listen';
+
+            const a = document.createElement('a');
+            a.className = 'platform-btn';
+            a.dataset.platform = platform;
+            a.href = String(entry.url).trim();
+            a.target = '_blank';
+            a.rel = 'noopener';
+
+            const iconSpan = document.createElement('span');
+            iconSpan.className = 'platform-icon';
+            iconSpan.setAttribute('aria-hidden', 'true');
+            iconSpan.innerHTML = PLATFORM_ICONS[platform] || PLATFORM_ICONS.custom;
+
+            const textSpan = document.createElement('span');
+            textSpan.textContent = label;
+
+            a.append(iconSpan, textSpan);
+            list.appendChild(a);
+          });
+
+          card.appendChild(list);
+        } else {
+          const empty = document.createElement('p');
+          empty.className = 'listen-empty';
+          empty.textContent = 'No streaming links yet.';
+          card.appendChild(empty);
+        }
+      })
+      .catch(() => {
+        card.innerHTML = '<p class="listen-empty">Could not load release.</p>';
+      });
+  </script>
+</body>
+</html>
